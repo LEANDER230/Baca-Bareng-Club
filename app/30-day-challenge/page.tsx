@@ -278,13 +278,13 @@ export default function ChallengePage() {
 
             <div className="bg-[#F8FCFF] border border-[#DCEEFF] rounded-2xl p-4 sm:p-5 flex flex-col justify-center">
               <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#28A9EB]">
-                Biaya &amp; Benefit
+                Pendaftaran
               </span>
               <p className="text-sm font-extrabold text-[#0B2D48] mt-1">
-                Gratis
+                Isi Form di Bawah
               </p>
               <p className="text-xs text-slate-500 mt-0.5">
-                E-Guide &amp; Grup Komunitas
+                Cek email masuk setelah mendaftar
               </p>
             </div>
           </div>
@@ -345,7 +345,7 @@ export default function ChallengePage() {
             </h2>
 
             <p className="text-slate-600 text-sm leading-relaxed mt-3">
-              Data kamu sudah masuk ke sistem <strong>Baca Bareng Club</strong>. Panduan program dan tautan grup peserta sedang dikirimkan ke alamat email kamu:
+              Data pendaftaran kamu sudah tercatat di sistem <strong>Baca Bareng Club</strong>. Jangan lupa cek email masuk kamu untuk informasi selanjutnya:
             </p>
 
             {/* KOTAK EMAIL */}
@@ -382,7 +382,7 @@ export default function ChallengePage() {
                     <strong>Spam / Junk</strong> atau tab <strong>Promosi</strong>.
                   </li>
                   <li>
-                    Di dalam email tersebut sudah ada tautan untuk masuk ke grup koordinasi peserta.
+                    Di dalam email tersebut sudah tersedia informasi lengkap dan tautan grup peserta.
                   </li>
                 </ul>
               </div>
@@ -637,109 +637,4 @@ export default function ChallengePage() {
                   Dukungan Operasional Komunitas
                 </h3>
                 <p className="text-xs text-slate-500 mt-1.5 max-w-md mx-auto leading-relaxed">
-                  Scan QRIS di bawah ini kalau kamu ingin ikut mendukung operasional kegiatan komunitas. Kalau belum berkenan, kamu bisa langsung klik tombol daftar di bawah.
-                </p>
-              </div>
-
-              <div className="max-w-[240px] mx-auto bg-[#F8FCFF] p-3.5 rounded-3xl border border-[#CBEBFF] text-center">
-                <img
-                  src="/qris.jpeg"
-                  alt="QRIS Baca Bareng Club"
-                  className="w-full h-auto rounded-2xl bg-white"
-                />
-                <a
-                  href="/qris.jpeg"
-                  download="QRIS-Baca-Bareng-Club.jpeg"
-                  className="inline-block mt-2.5 text-xs font-extrabold text-[#28A9EB] hover:underline"
-                >
-                  Simpan Gambar QRIS
-                </a>
-              </div>
-
-              <label
-                className={`block w-full min-w-0 rounded-2xl border border-dashed border-slate-300 bg-slate-50/60 p-4 text-center transition ${
-                  loading ? "opacity-50 pointer-events-none" : "hover:bg-slate-100/70 cursor-pointer"
-                }`}
-              >
-                {donationFile ? (
-                  <div className="min-w-0 space-y-1">
-                    <span className="inline-flex items-center gap-1.5 bg-[#E8F7FF] text-[#0E5A8A] text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">
-                      <svg className="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none">
-                        <path
-                          d="M3.5 8.5L6.5 11.5L12.5 4.5"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                      <span>Bukti Terpilih</span>
-                    </span>
-                    <p className="w-full truncate px-2 text-xs font-bold text-[#0B2D48]">
-                      {donationFile.name}
-                    </p>
-                    <p className="text-[11px] text-slate-400">Ketuk di sini kalau mau ganti file</p>
-                  </div>
-                ) : (
-                  <p className="text-xs font-bold text-[#0B2D48]">
-                    Lampirkan Bukti Transfer QRIS (Opsional)
-                  </p>
-                )}
-                <input
-                  type="file"
-                  accept="image/*,.pdf"
-                  disabled={loading}
-                  onChange={(e) => setDonationFile(e.target.files?.[0] || null)}
-                  className="hidden"
-                />
-              </label>
-
-              {errorMsg && (
-                <p className="text-xs font-bold text-rose-600 bg-rose-50 border border-rose-100 px-4 py-3 rounded-xl">
-                  {errorMsg}
-                </p>
-              )}
-
-              <div className="grid grid-cols-3 gap-3 pt-2">
-                <button
-                  type="button"
-                  disabled={loading}
-                  onClick={() => {
-                    setErrorMsg("");
-                    setStep(2);
-                  }}
-                  className="col-span-1 bg-slate-100 hover:bg-slate-200 disabled:opacity-50 text-slate-700 font-bold text-sm py-4 rounded-2xl transition"
-                >
-                  Kembali
-                </button>
-                <button
-                  type="button"
-                  disabled={loading}
-                  onClick={handleFinalSubmit}
-                  className="col-span-2 bg-[#3BB9F7] hover:bg-[#28A9EB] disabled:bg-[#8ED8FC] text-white font-extrabold text-sm sm:text-base py-4 rounded-2xl shadow-md shadow-[#3BB9F7]/25 transition"
-                >
-                  Selesaikan Pendaftaran
-                </button>
-              </div>
-            </div>
-          )}
-
-          {/* BANTUAN WHATSAPP MENTOR DI BAWAH FORM */}
-          <div className="mt-6 pt-5 border-t border-slate-100 text-center">
-            <p className="text-xs text-slate-500">
-              Ada kendala saat daftar?{" "}
-              <a
-                href={getMentorWhatsAppUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-bold text-[#28A9EB] hover:underline"
-              >
-                Hubungi Mentor
-              </a>
-            </p>
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
+                  Scan QRIS di bawah ini kalau kamu ingin ikut mendukung operasional kegiatan komunitas. Kalau
