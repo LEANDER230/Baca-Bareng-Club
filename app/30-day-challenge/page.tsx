@@ -122,7 +122,7 @@ export default function ChallengePage() {
   const processSteps = [
     "Memeriksa file lampiran",
     "Menyimpan data pendaftaran",
-    "Menyiapkan pengiriman email welcoming",
+    "Menyiapkan email konfirmasi",
   ];
 
   const usedCount = Math.max(0, quota.total - quota.remaining);
@@ -278,13 +278,13 @@ export default function ChallengePage() {
 
             <div className="bg-[#F8FCFF] border border-[#DCEEFF] rounded-2xl p-4 sm:p-5 flex flex-col justify-center">
               <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#28A9EB]">
-                Biaya &amp; Fasilitas
+                Biaya &amp; Benefit
               </span>
               <p className="text-sm font-extrabold text-[#0B2D48] mt-1">
-                Gratis / Kontribusi Sukarela
+                Gratis
               </p>
               <p className="text-xs text-slate-500 mt-0.5">
-                Welcome Letter &amp; Lembar Komitmen (PDF)
+                E-Guide &amp; Grup Komunitas
               </p>
             </div>
           </div>
@@ -345,8 +345,7 @@ export default function ChallengePage() {
             </h2>
 
             <p className="text-slate-600 text-sm leading-relaxed mt-3">
-              Data kamu sudah masuk ke sistem <strong>Baca Bareng Club</strong>. Surat{" "}
-              <strong>Welcome Letter</strong> dan <strong>Lembar Komitmen (PDF)</strong> sedang dikirimkan ke alamat email kamu:
+              Data kamu sudah masuk ke sistem <strong>Baca Bareng Club</strong>. Panduan program dan tautan grup peserta sedang dikirimkan ke alamat email kamu:
             </p>
 
             {/* KOTAK EMAIL */}
@@ -435,7 +434,7 @@ export default function ChallengePage() {
                 <h2 className="text-base sm:text-lg font-extrabold text-[#0B2D48]">
                   {step === 1 && "Data Diri Peserta"}
                   {step === 2 && "Bukti Tag Instagram"}
-                  {step === 3 && "Kontribusi Sukarela"}
+                  {step === 3 && "Dukungan Komunitas"}
                 </h2>
               </div>
             </div>
