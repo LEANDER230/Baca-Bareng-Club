@@ -66,7 +66,7 @@ export default function DigitalDetoxPage() {
   function getMentorWhatsAppUrl() {
     const participantName = nama.trim() || "Calon Peserta";
     const participantEmail = email.trim() ? ` (${email.trim()})` : "";
-    const message = `Halo Kak Mentor, saya ${participantName}${participantEmail}. Saya sudah daftar Digital Detox Vol. 7 Baca Bareng Club, mau tanya terkait pendaftaran saya.`;
+    const message = `Halo Kak Mentor, saya ${participantName}${participantEmail}. Saya sudah daftar Digital Detox Vol. 8 Baca Bareng Club, mau tanya terkait pendaftaran saya.`;
     return `https://wa.me/${MENTOR_WA_NUMBER}?text=${encodeURIComponent(message)}`;
   }
 
@@ -87,7 +87,7 @@ export default function DigitalDetoxPage() {
   async function handleFinalSubmit() {
     setErrorMsg("");
     if (!paymentFile) {
-      setErrorMsg("Unggah dulu bukti transfer QRIS Rp15.000 untuk mengunci kursi.");
+      setErrorMsg("Unggah dulu bukti transfer QRIS Rp20.000 untuk mengunci kursi.");
       return;
     }
 
@@ -215,11 +215,11 @@ export default function DigitalDetoxPage() {
       <div className="bg-white border border-[#CBEBFF] rounded-3xl overflow-hidden shadow-xs mb-6">
         <div className="bg-gradient-to-b from-[#EBF8FF] to-[#F7FCFF] px-5 sm:px-8 py-6 border-b border-[#CBEBFF]">
           <span className="inline-block bg-[#3BB9F7] text-white text-[11px] font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full mb-3.5">
-            Offline Event • Vol. 7
+            Offline Event • Vol. 8
           </span>
 
           <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0B2D48] tracking-tight leading-snug">
-            Digital Detox Vol. 7: Silent Reading
+            Digital Detox Vol. 8: Silent Reading
           </h1>
           <p className="text-slate-600 text-sm mt-2 leading-relaxed">
             Simpan sejenak ponselmu, bawa buku fisik favoritmu, dan nikmati sesi membaca tenang bareng teman-teman{" "}
@@ -271,7 +271,7 @@ export default function DigitalDetoxPage() {
                 Hari &amp; Waktu
               </span>
               <p className="text-sm font-extrabold text-[#0B2D48] mt-1">
-                Sabtu, 5 Desember 2026
+                Minggu, 20 Desember 2026
               </p>
               <p className="text-xs text-slate-500 mt-0.5">
                 Pukul 08.00 – 10.15 WIB
@@ -283,7 +283,7 @@ export default function DigitalDetoxPage() {
                 Biaya Komitmen
               </span>
               <p className="text-sm font-extrabold text-[#0B2D48] mt-1">
-                Rp15.000 / Peserta
+                Rp20.000 / Peserta
               </p>
               <p className="text-xs text-slate-500 mt-0.5">
                 Welcome Letter &amp; Panduan Sesi (PDF)
@@ -351,7 +351,7 @@ export default function DigitalDetoxPage() {
       {!loadingQuota && quota.isFull ? (
         <div className="bg-white border border-slate-200 rounded-3xl p-8 text-center">
           <span className="inline-block bg-slate-100 text-slate-700 font-extrabold text-sm px-5 py-2.5 rounded-full mb-3">
-            Kuota Digital Detox Vol. 7 Sudah Penuh
+            Kuota Digital Detox Vol. 8 Sudah Penuh
           </span>
           <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed mb-5">
             Pantau terus info batch berikutnya di Instagram{" "}
@@ -402,7 +402,7 @@ export default function DigitalDetoxPage() {
 
             <p className="text-slate-600 text-sm leading-relaxed mt-3">
               Kursi kehadiranmu di <strong>Taman Suropati</strong> pada{" "}
-              <strong>Sabtu, 5 Desember 2026 (08.00 – 10.15 WIB)</strong> sudah tercatat di sistem{" "}
+              <strong>Minggu, 20 Desember 2026 (08.00 – 10.15 WIB)</strong> sudah tercatat di sistem{" "}
               <strong>Baca Bareng Club</strong>. Surat <strong>Welcome Letter</strong> sedang dikirimkan ke alamat email kamu:
             </p>
 
@@ -674,11 +674,11 @@ export default function DigitalDetoxPage() {
             <div className="space-y-5">
               <div className="bg-[#F8FCFF] border border-[#CBEBFF] rounded-2xl p-5 text-center">
                 <span className="inline-block text-[11px] font-extrabold uppercase tracking-wider text-[#28A9EB] bg-[#E8F7FF] px-3.5 py-1 rounded-full mb-2">
-                  Biaya Komitmen: Rp15.000
+                  Biaya Komitmen: Rp20.000
                 </span>
                 <p className="text-xs text-slate-600 leading-relaxed max-w-md mx-auto">
-                  Scan QRIS di bawah ini sebesar <strong>Rp15.000</strong> untuk mengunci kursi kehadiranmu pada{" "}
-                  <strong>Sabtu, 5 Desember 2026</strong> di <strong>Taman Suropati</strong>.
+                  Scan QRIS di bawah ini sebesar <strong>Rp20.000</strong> untuk mengunci kursi kehadiranmu pada{" "}
+                  <strong>Minggu, 20 Desember 2026</strong> di <strong>Taman Suropati</strong>.
                 </p>
 
                 <div className="max-w-[230px] mx-auto mt-4 bg-white p-3 rounded-2xl border border-[#CBEBFF]">
