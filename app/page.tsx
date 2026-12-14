@@ -52,13 +52,13 @@ export default function HomePage() {
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <Link
                 href="/30-day-challenge"
-                className="bg-[#4CC3FA] hover:bg-[#33B5F2] text-white font-bold px-6 py-3.5 sm:px-7 sm:py-4 rounded-2xl shadow-lg shadow-[#4CC3FA]/30 transition flex items-center justify-center gap-2"
+                className="bg-[#4CC3FA] hover:bg-[#33B5F2] text-white font-bold px-6 py-3.5 sm:px-7 sm:py-4 rounded-2xl shadow-lg shadow-[#4CC3FA]/30 transition flex items-center justify-center"
               >
                 <span>Ikut 30 Day Challenge</span>
               </Link>
               <Link
                 href="/digital-detox"
-                className="bg-white hover:bg-[#F0F9FF] text-[#0B2D48] border border-[#BCE6FF] font-bold px-6 py-3.5 sm:px-7 sm:py-4 rounded-2xl transition flex items-center justify-center gap-2"
+                className="bg-white hover:bg-[#F0F9FF] text-[#0B2D48] border border-[#BCE6FF] font-bold px-6 py-3.5 sm:px-7 sm:py-4 rounded-2xl transition flex items-center justify-center"
               >
                 <span>Ikut Digital Detox Vol. 8</span>
               </Link>
@@ -263,4 +263,117 @@ export default function HomePage() {
                 G
               </span>
               <div className="text-left leading-none">
-                <span class
+                <span className="block font-extrabold text-xs sm:text-sm text-[#00529C]">Gramedia</span>
+                <span className="block text-[8px] sm:text-[9px] font-bold tracking-wider text-slate-500 mt-0.5">DIGITAL</span>
+              </div>
+            </div>
+
+            <div className="w-full h-14 sm:h-16 px-3 rounded-2xl bg-slate-50/80 border border-slate-100 flex items-center justify-center gap-2 overflow-hidden">
+              <span className="w-7 h-7 shrink-0 rounded-full bg-[#E11D48] text-white font-black text-[10px] flex items-center justify-center">
+                EA
+              </span>
+              <div className="text-left leading-none">
+                <span className="block font-extrabold text-[10px] sm:text-xs text-[#1E1B4B]">ENGLISH ACADEMY</span>
+                <span className="block text-[8px] sm:text-[9px] font-semibold text-slate-500 mt-0.5">By Ruangguru</span>
+              </div>
+            </div>
+
+            <div className="w-full h-14 sm:h-16 px-3 rounded-2xl bg-slate-50/80 border border-slate-100 flex items-center justify-center overflow-hidden">
+              <span className="font-extrabold text-lg sm:text-xl tracking-tight text-[#0D9488]">
+                MySkill
+              </span>
+            </div>
+
+            <div className="w-full h-14 sm:h-16 px-3 rounded-2xl bg-slate-50/80 border border-slate-100 flex items-center justify-center overflow-hidden">
+              <span className="font-black text-lg sm:text-xl tracking-tight text-[#65A30D]">
+                lemonilo
+              </span>
+            </div>
+
+            <div className="w-full h-14 sm:h-16 px-3 rounded-2xl bg-slate-50/80 border border-slate-100 flex items-center justify-center overflow-hidden">
+              <span className="font-bold text-xs sm:text-base tracking-[0.14em] sm:tracking-[0.2em] text-[#DC2626] uppercase">
+                CRESSIDA
+              </span>
+            </div>
+
+            <div className="w-full h-14 sm:h-16 px-3 rounded-2xl bg-slate-50/80 border border-slate-100 flex items-center justify-center gap-2 overflow-hidden">
+              <span className="w-7 h-7 shrink-0 rounded-lg bg-[#6D28D9] text-white font-black text-xs flex items-center justify-center">
+                C
+              </span>
+              <span className="font-black text-sm sm:text-base text-[#4C1D95]">CRiB</span>
+            </div>
+
+            <div className="w-full h-14 sm:h-16 px-3 rounded-2xl bg-slate-50/80 border border-slate-100 flex items-center justify-center overflow-hidden">
+              <span className="font-light text-xs sm:text-base tracking-[0.1em] sm:tracking-[0.18em] text-slate-800 uppercase">
+                COVER<strong className="font-extrabold">MAKE</strong>
+              </span>
+            </div>
+
+            <div className="w-full h-14 sm:h-16 px-3 rounded-2xl bg-slate-50/80 border border-slate-100 flex items-center justify-center gap-2 overflow-hidden">
+              <span className="w-7 h-7 shrink-0 rounded-full bg-slate-900 text-white font-serif italic font-bold text-xs flex items-center justify-center">
+                B
+              </span>
+              <span className="font-serif font-bold text-sm sm:text-base text-slate-900">Beauvrys</span>
+            </div>
+
+            <div className="w-full h-14 sm:h-16 px-3 rounded-2xl bg-slate-50/80 border border-slate-100 flex items-center justify-center overflow-hidden">
+              <div className="leading-none text-left">
+                <span className="block font-bold text-sm sm:text-base text-[#0891B2]">ruang</span>
+                <span className="block font-bold text-sm sm:text-base text-[#0891B2] -mt-1">guru</span>
+              </div>
+            </div>
+
+            <div className="w-full h-14 sm:h-16 px-3 rounded-2xl bg-slate-50/80 border border-slate-100 flex items-center justify-center gap-2 overflow-hidden">
+              <span className="w-6 h-6 shrink-0 rounded-md bg-[#0284C7] text-white font-black text-xs flex items-center justify-center">
+                F
+              </span>
+              <span className="font-extrabold text-xs sm:text-base tracking-wider text-[#0F172A] uppercase">
+                FINETIKS
+              </span>
+            </div>
+
+            <div className="w-full h-14 sm:h-16 px-3 rounded-2xl bg-slate-50/80 border border-slate-100 flex items-center justify-center overflow-hidden">
+              <span className="px-2.5 py-1 rounded-full bg-[#5EEAD4]/35 text-[#0F766E] font-extrabold text-[10px] sm:text-[11px] tracking-wide uppercase">
+                KACAMATAMOO
+              </span>
+            </div>
+
+            <div className="w-full h-14 sm:h-16 px-3 rounded-2xl bg-slate-50/80 border border-slate-100 flex items-center justify-center overflow-hidden">
+              <span className="font-black text-xs sm:text-sm tracking-[0.14em] sm:tracking-[0.24em] text-slate-950 uppercase">
+                SOMETHINC
+              </span>
+            </div>
+
+            <div className="w-full h-14 sm:h-16 px-3 rounded-2xl bg-slate-50/80 border border-slate-100 flex items-center justify-center overflow-hidden">
+              <span className="px-3.5 py-1 rounded-full bg-[#1D4ED8] text-amber-300 font-extrabold italic text-sm sm:text-base">
+                Campina
+              </span>
+            </div>
+
+            <div className="w-full h-14 sm:h-16 px-3 rounded-2xl bg-slate-50/80 border border-slate-100 flex items-center justify-center overflow-hidden">
+              <span className="font-extrabold text-base sm:text-lg text-[#F59E0B]">
+                bosshire
+              </span>
+            </div>
+
+            <div className="w-full h-14 sm:h-16 px-3 rounded-2xl bg-slate-50/80 border border-slate-100 flex items-center justify-center overflow-hidden col-span-2 sm:col-span-1">
+              <span className="font-black italic text-xl sm:text-2xl text-[#E11D48]">
+                Glico
+              </span>
+            </div>
+          </div>
+
+          <div className="pt-6 border-t border-[#E8F7FF] flex justify-center">
+            <Link
+              href="/kolaborasi"
+              className="w-full sm:w-auto bg-[#0B2D48] hover:bg-[#123E61] text-white text-sm font-bold px-7 py-3.5 rounded-2xl transition inline-flex items-center justify-center gap-2"
+            >
+              <span>Kolaborasi Brand &amp; Media Partner</span>
+              <span>→</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
