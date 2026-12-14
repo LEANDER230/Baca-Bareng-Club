@@ -55,14 +55,12 @@ export default function HomePage() {
                 className="bg-[#4CC3FA] hover:bg-[#33B5F2] text-white font-bold px-6 py-3.5 sm:px-7 sm:py-4 rounded-2xl shadow-lg shadow-[#4CC3FA]/30 transition flex items-center justify-center gap-2"
               >
                 <span>Ikut 30 Day Challenge</span>
-                <span>→</span>
               </Link>
               <Link
                 href="/digital-detox"
                 className="bg-white hover:bg-[#F0F9FF] text-[#0B2D48] border border-[#BCE6FF] font-bold px-6 py-3.5 sm:px-7 sm:py-4 rounded-2xl transition flex items-center justify-center gap-2"
               >
                 <span>Ikut Digital Detox Vol. 8</span>
-                <span>→</span>
               </Link>
             </div>
           </div>
