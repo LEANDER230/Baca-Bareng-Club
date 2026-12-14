@@ -13,16 +13,19 @@ export default function HomePage() {
   const [loadingQuota, setLoadingQuota] = useState(true);
 
   useEffect(() => {
-    fetchQuota().then((data) => {
-      if (data) {
-        setQuota(data);
-      }
-      setLoadingQuota(false);
-    });
+    fetchQuota()
+      .then((data) => {
+        if (data?.online && data?.offline) {
+          setQuota(data);
+        }
+      })
+      .finally(() => {
+        setLoadingQuota(false);
+      });
   }, []);
 
-  const isOfflineFull = quota.offline.isFull;
-  const isOnlineFull = quota.online.isFull;
+  const isOfflineFull = Boolean(quota?.offline?.isFull);
+  const isOnlineFull = Boolean(quota?.online?.isFull);
 
   return (
     <div className="pb-14 sm:pb-20">
