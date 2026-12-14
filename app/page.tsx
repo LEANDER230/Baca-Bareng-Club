@@ -58,7 +58,7 @@ export default function HomePage() {
                 href="/digital-detox"
                 className="bg-white hover:bg-[#F0F9FF] text-[#0B2D48] border border-[#BCE6FF] font-bold px-6 py-3.5 sm:px-7 sm:py-4 rounded-2xl transition flex items-center justify-center gap-2"
               >
-                <span>Ikut Digital Detox Vol. 7</span>
+                <span>Ikut Digital Detox Vol. 8</span>
                 <span>→</span>
               </Link>
             </div>
@@ -159,7 +159,7 @@ export default function HomePage() {
             </div>
           </Link>
 
-          {/* KARTU 2: DIGITAL DETOX VOL. 7 */}
+          {/* KARTU 2: DIGITAL DETOX Vol. 8 */}
           <Link
             href="/digital-detox"
             className="group bg-[#F4FBFF] border-2 border-[#CBEBFF] hover:border-[#4CC3FA] rounded-3xl p-6 sm:p-8 shadow-xs hover:shadow-lg hover:shadow-[#4CC3FA]/15 transition-all flex flex-col justify-between"
@@ -185,10 +185,10 @@ export default function HomePage() {
               </div>
 
               <h3 className="text-xl sm:text-2xl font-extrabold text-[#0B2D48] mb-2.5 group-hover:text-[#28A9EB] transition">
-                Digital Detox Vol. 7: Silent Reading
+                Digital Detox Vol. 8: Silent Reading
               </h3>
               <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
-                Sabtu, 5 Desember 2026 di Taman Suropati, Jakarta Pusat. Simpan sejenak ponselmu 
+                Minggu, 26 Desember 2026 di Taman Suropati, Jakarta Pusat. Simpan sejenak ponselmu 
                 dan nikmati waktu membaca buku fisik langsung di ruang terbuka hijau bersama teman-teman baru.
               </p>
             </div>
