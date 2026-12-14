@@ -44,10 +44,13 @@ export default function DigitalDetoxPage() {
       setLoadingQuota(false);
     }
 
-    fetchQuota().then((data) => {
-      if (data?.offline) setQuota(data.offline);
-      setLoadingQuota(false);
-    });
+    fetchQuota()
+      .then((data) => {
+        if (data?.offline) setQuota(data.offline);
+      })
+      .finally(() => {
+        setLoadingQuota(false);
+      });
   }, []);
 
   useEffect(() => {
@@ -124,7 +127,7 @@ export default function DigitalDetoxPage() {
   const processSteps = [
     "Memeriksa file lampiran",
     "Menyimpan data pendaftaran",
-    "Menyiapkan pengiriman email welcoming",
+    "Menyiapkan email konfirmasi",
   ];
 
   const usedCount = Math.max(0, quota.total - quota.remaining);
@@ -285,9 +288,6 @@ export default function DigitalDetoxPage() {
               <p className="text-sm font-extrabold text-[#0B2D48] mt-1">
                 Rp20.000 / Peserta
               </p>
-              <p className="text-xs text-slate-500 mt-0.5">
-                Welcome Letter &amp; Panduan Sesi (PDF)
-              </p>
             </div>
           </div>
 
@@ -403,7 +403,7 @@ export default function DigitalDetoxPage() {
             <p className="text-slate-600 text-sm leading-relaxed mt-3">
               Kursi kehadiranmu di <strong>Taman Suropati</strong> pada{" "}
               <strong>Minggu, 20 Desember 2026 (08.00 – 10.15 WIB)</strong> sudah tercatat di sistem{" "}
-              <strong>Baca Bareng Club</strong>. Surat <strong>Welcome Letter</strong> sedang dikirimkan ke alamat email kamu:
+              <strong>Baca Bareng Club</strong>. Jangan lupa cek email masuk untuk detail acara dan tautan grup peserta di alamat email kamu:
             </p>
 
             {/* KOTAK EMAIL */}
@@ -689,7 +689,7 @@ export default function DigitalDetoxPage() {
                   />
                   <a
                     href="/qris.jpeg"
-                    download="QRIS-Digital-Detox-Vol7.jpeg"
+                    download="QRIS-Digital-Detox-Vol8.jpeg"
                     className="inline-block mt-2 text-xs font-extrabold text-[#28A9EB] hover:underline"
                   >
                     Simpan Gambar QRIS
@@ -724,7 +724,7 @@ export default function DigitalDetoxPage() {
                 ) : (
                   <div className="space-y-1">
                     <p className="text-sm font-extrabold text-[#0B2D48]">
-                      Unggah Bukti Pembayaran QRIS
+                      Unggah Bukti Transfer Rp20.000
                     </p>
                     <p className="text-xs text-slate-400">
                       Format gambar (JPG, PNG) atau PDF
