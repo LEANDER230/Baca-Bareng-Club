@@ -1,16 +1,3 @@
-./app/page.tsx:78:33
-Type error: Property 'size' does not exist on type 'IntrinsicAttributes'.
-> 78 | <GrowBarengLogo size="md" />
-```
-
-Ini terjadi karena di `Navbar.tsx` yang baru, komponen logo (`GrowBarengLogo`, `BacaBarengLogo`, dll.) **tidak lagi menerima properti `size`** — sementara di GitHub, file `app/page.tsx` (dan mungkin halaman lama seperti `30-day-challenge` atau `digital-detox`) masih memanggil `<GrowBarengLogo size="md"/>`[cite: 59].
-
-### Solusi Paling Cepat (1 File Saja)
-Cukup tambahkan kembali properti opsional `size?: "sm" | "md" | "lg"` ke keempat logo di **`app/components/Navbar.tsx`** supaya semua file lama maupun baru bisa langsung *build* tanpa error.
-
-Buka **`app/components/Navbar.tsx`** di GitHub → klik ikon pensil → **`Ctrl + A`** → **`Delete`** → tempel kode ini → **Commit changes**:
-
-```tsx
 "use client";
 
 import React, { useState } from "react";
