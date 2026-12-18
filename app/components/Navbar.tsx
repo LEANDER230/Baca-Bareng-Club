@@ -1,185 +1,165 @@
 "use client";
+
 import React, { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
-// Logo Resmi Baca Bareng Club
+export function GrowBarengLogo({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
+  const iconSize =
+    size === "sm" ? "w-7 h-7" : size === "lg" ? "w-10 h-10" : "w-8 h-8";
+  const textSize =
+    size === "sm" ? "text-sm" : size === "lg" ? "text-xl" : "text-base";
+
+  return (
+    <span className="inline-flex items-center gap-2.5 shrink-0 select-none">
+      <span
+        className={`${iconSize} rounded-xl bg-[#5A9A77] text-white flex items-center justify-center shadow-xs shrink-0`}
+      >
+        <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none">
+          <path
+            d="M12 4L6 11H10L7 16H17L14 11H18L12 4Z"
+            fill="currentColor"
+          />
+          <rect x="11" y="16" width="2" height="4" rx="1" fill="currentColor" />
+        </svg>
+      </span>
+      <span className={`font-extrabold tracking-tight text-[#353838] leading-none ${textSize}`}>
+        GROW <span className="text-[#5A9A77]">BARENG</span>
+      </span>
+    </span>
+  );
+}
+
+// Dipertahankan agar halaman lama (Baca Bareng Club) yang mengimpor BacaBarengLogo tidak error
 export function BacaBarengLogo({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
   const iconSize =
-    size === "sm" ? "w-8 h-9" : size === "lg" ? "w-14 h-16" : "w-10 h-11";
+    size === "sm" ? "w-7 h-7" : size === "lg" ? "w-10 h-10" : "w-8 h-8";
   const textSize =
-    size === "sm"
-      ? "text-[13px] leading-[1.08]"
-      : size === "lg"
-      ? "text-2xl leading-[1.05]"
-      : "text-[15px] leading-[1.06]";
+    size === "sm" ? "text-sm" : size === "lg" ? "text-xl" : "text-base";
 
   return (
-    <div className="inline-flex items-center gap-2.5 select-none">
-      <svg
-        viewBox="0 0 100 116"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className={`${iconSize} shrink-0`}
+    <span className="inline-flex items-center gap-2.5 shrink-0 select-none">
+      <span
+        className={`${iconSize} rounded-xl bg-[#BFDAE4] text-[#0B2D48] flex items-center justify-center shadow-xs shrink-0`}
       >
-        <path
-          d="M16 24C16 20.6863 18.6863 18 22 18H82C85.3137 18 88 20.6863 88 24V90C88 93.3137 85.3137 96 82 96H67L69 112L52 96H22C18.6863 96 16 93.3137 16 90V24Z"
-          fill="#8EE0FF"
-        />
-        <path
-          d="M16 24C16 20.4 18.5 17.3 22 16.1L63 3.2C66.5 2.1 70 4.7 70 8.4V75.5C70 78.7 67.9 81.5 64.8 82.4L22.5 95.8C18.9 96.9 16 94.2 16 90.5V24Z"
-          fill="#4CC3FA"
-        />
-        <path
-          d="M16 24C16 20.6863 18.6863 18 22 18H70V75.5C70 78.7 67.9 81.5 64.8 82.4L22.5 95.8C18.9 96.9 16 94.2 16 90.5V24Z"
-          fill="#3BB7F5"
-          fillOpacity="0.4"
-        />
-      </svg>
-
-      <div className={`font-extrabold tracking-tight text-slate-900 ${textSize}`}>
-        <span className="block">Baca</span>
-        <span className="block">Bareng</span>
-        <span className="block">Club</span>
-      </div>
-    </div>
+        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none">
+          <path
+            d="M4 6.5C4 5.67157 4.67157 5 5.5 5H11C12.1046 5 13 5.89543 13 7V19C12.4 18.4 11.7 18 10.8 18H5.5C4.67157 18 4 17.3284 4 16.5V6.5Z"
+            fill="currentColor"
+          />
+          <path
+            d="M20 6.5C20 5.67157 19.3284 5 18.5 5H13V19C13.6 18.4 14.3 18 15.2 18H18.5C19.3284 18 20 17.3284 20 16.5V6.5Z"
+            fill="currentColor"
+            fillOpacity="0.45"
+          />
+        </svg>
+      </span>
+      <span className={`font-extrabold tracking-tight text-[#0B2D48] leading-none ${textSize}`}>
+        Baca Bareng <span className="text-[#28A9EB]">Club.</span>
+      </span>
+    </span>
   );
 }
 
-// Logo Resmi Grow Bareng
-export function GrowBarengLogo() {
-  return (
-    <div className="inline-flex items-center gap-3 select-none">
-      <svg
-        viewBox="0 0 48 56"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className="w-8 h-9 shrink-0"
-      >
-        <path
-          d="M11 20L24 8L37 20"
-          stroke="#00B884"
-          strokeWidth="6.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M8 31L24 17L40 31"
-          stroke="#10C493"
-          strokeWidth="6.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M8 42L24 27L40 42"
-          stroke="#F5F7E8"
-          strokeWidth="6.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M24 29V49"
-          stroke="#F5F7E8"
-          strokeWidth="6.5"
-          strokeLinecap="round"
-        />
-      </svg>
-
-      <div className="leading-none">
-        <div className="flex items-end font-black text-xl tracking-wide text-[#00B884]">
-          <span>GRO</span>
-          <svg
-            viewBox="0 0 32 24"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            className="w-7 h-6 -ml-0.5 mb-[1px]"
-          >
-            <path
-              d="M3 6L8.5 19L15 8L21.5 19L29 2"
-              stroke="#00B884"
-              strokeWidth="4.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </div>
-        <span className="block text-[9.5px] font-bold tracking-[0.34em] text-[#F5F7E8] mt-1">
-          BARENG
-        </span>
-      </div>
-    </div>
-  );
-}
+const NAV_LINKS = [
+  { href: "/baca-bareng", label: "Baca Bareng" },
+  { href: "/hours-and-miles", label: "Hours & Miles" },
+  { href: "/berani-mulai-festival", label: "Berani Mulai Fest" },
+  { href: "/volunteer", label: "Volunteer" },
+];
 
 export default function Navbar() {
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-[#E0F5FF]">
-      <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-        <Link href="/" className="hover:opacity-90 transition">
-          <BacaBarengLogo size="md" />
+    <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-[#5A9A77]/15">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <Link href="/" onClick={() => setMenuOpen(false)} className="shrink-0">
+          <GrowBarengLogo size="md" />
         </Link>
 
-        {/* NAVIGASI DESKTOP */}
-        <nav className="hidden md:flex items-center gap-8 text-[15px] font-semibold text-slate-600">
-          <Link href="/" className="hover:text-[#2EB5F5] transition">
-            Beranda
-          </Link>
-          <Link href="/30-day-challenge" className="hover:text-[#2EB5F5] transition">
-            30 Day Challenge
-          </Link>
-          <Link href="/digital-detox" className="hover:text-[#2EB5F5] transition">
-            Digital Detox
-          </Link>
-          <Link href="/kolaborasi" className="hover:text-[#2EB5F5] transition">
-            Kolaborasi Brand
-          </Link>
-          <Link href="/donasi" className="hover:text-[#2EB5F5] transition">
-            Donasi Buku
+        {/* DESKTOP NAV */}
+        <nav className="hidden md:flex items-center gap-1 lg:gap-2">
+          {NAV_LINKS.map((item) => {
+            const isActive = pathname === item.href;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`px-3.5 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition ${
+                  isActive
+                    ? "bg-[#5A9A77]/15 text-[#2D6246]"
+                    : "text-[#353838]/80 hover:bg-[#5A9A77]/10 hover:text-[#2D6246]"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+          <Link
+            href="/kolaborasi"
+            className="ml-2 px-4 py-2 rounded-xl bg-[#5A9A77] hover:bg-[#498263] text-white text-sm font-extrabold whitespace-nowrap transition shadow-xs"
+          >
+            Kolaborasi
           </Link>
         </nav>
 
-        <div className="hidden md:block">
-          <Link
-            href="/30-day-challenge"
-            className="bg-[#4CC3FA] hover:bg-[#33B5F2] text-white text-sm font-bold px-6 py-2.5 rounded-full shadow-sm shadow-[#4CC3FA]/30 transition"
-          >
-            Gabung Sekarang
-          </Link>
-        </div>
-
+        {/* MOBILE MENU BUTTON */}
         <button
-          onClick={() => setMenuOpen(!menuOpen)}
-          className="md:hidden p-2 rounded-xl text-slate-700 hover:bg-[#E0F5FF]"
-          aria-label="Menu"
+          type="button"
+          onClick={() => setMenuOpen((prev) => !prev)}
+          aria-label="Buka menu navigasi"
+          className="md:hidden w-10 h-10 rounded-xl border border-[#5A9A77]/20 bg-[#F4F9F6] text-[#353838] flex items-center justify-center shrink-0"
         >
-          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            {menuOpen ? (
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            ) : (
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-            )}
-          </svg>
+          {menuOpen ? (
+            <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M6 6L18 18M18 6L6 18"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+              />
+            </svg>
+          ) : (
+            <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M4 7H20M4 12H20M4 17H20"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+              />
+            </svg>
+          )}
         </button>
       </div>
 
-      {/* MENU DROPDOWN HP */}
+      {/* MOBILE DROPDOWN */}
       {menuOpen && (
-        <div className="md:hidden bg-white border-b border-[#E0F5FF] px-6 py-5 space-y-3 text-sm font-semibold text-slate-700">
-          <Link href="/" onClick={() => setMenuOpen(false)} className="block py-1.5 hover:text-[#2EB5F5]">
-            Beranda
-          </Link>
-          <Link href="/30-day-challenge" onClick={() => setMenuOpen(false)} className="block py-1.5 hover:text-[#2EB5F5]">
-            30 Day Challenge
-          </Link>
-          <Link href="/digital-detox" onClick={() => setMenuOpen(false)} className="block py-1.5 hover:text-[#2EB5F5]">
-            Digital Detox
-          </Link>
-          <Link href="/kolaborasi" onClick={() => setMenuOpen(false)} className="block py-1.5 hover:text-[#2EB5F5]">
+        <div className="md:hidden border-t border-[#5A9A77]/15 bg-white px-4 py-3 space-y-1.5 shadow-lg">
+          {NAV_LINKS.map((item) => {
+            const isActive = pathname === item.href;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setMenuOpen(false)}
+                className={`block px-4 py-3 rounded-2xl text-sm font-bold transition ${
+                  isActive
+                    ? "bg-[#5A9A77]/15 text-[#2D6246]"
+                    : "text-[#353838] hover:bg-[#F4F9F6]"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+          <Link
+            href="/kolaborasi"
+            onClick={() => setMenuOpen(false)}
+            className="block mt-2 px-4 py-3 rounded-2xl bg-[#5A9A77] text-white text-sm font-extrabold text-center transition"
+          >
             Kolaborasi Brand
-          </Link>
-          <Link href="/donasi" onClick={() => setMenuOpen(false)} className="block py-1.5 hover:text-[#2EB5F5]">
-            Donasi Buku
           </Link>
         </div>
       )}
