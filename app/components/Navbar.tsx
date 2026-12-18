@@ -25,36 +25,47 @@ function getTheme(pathname: string): BrandTheme {
 
 export function GrowBarengLogo() {
   return (
-    <span className="inline-flex items-center gap-2 shrink-0 select-none">
-      <svg className="w-8 h-8 shrink-0" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-        <path
-          d="M18 4L8.5 13.5M18 4L27.5 13.5"
-          stroke="#5A9A77"
-          strokeWidth="3.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M18 11.5L7.5 21.5M18 11.5L28.5 21.5"
-          stroke="#5A9A77"
-          strokeWidth="3.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M18 19L9 28M18 19L27 28"
-          stroke="#5A9A77"
-          strokeWidth="3.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path d="M18 10V32" stroke="#5A9A77" strokeWidth="3.4" strokeLinecap="round" />
-      </svg>
+    <span className="inline-flex items-center gap-2.5 shrink-0 select-none">
+      {/* Ikon pohon/panah sesuai logo asli Grow Bareng dalam lencana gelap */}
+      <span className="w-9 h-9 rounded-full bg-[#262323] flex items-center justify-center shrink-0">
+        <svg className="w-6 h-6" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          {/* Chevron paling atas (hijau emerald) */}
+          <path
+            d="M8 14L18 5L28 14"
+            stroke="#18B98B"
+            strokeWidth="3.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          {/* Chevron tengah (hijau emerald) */}
+          <path
+            d="M7 20.5L18 11L29 20.5"
+            stroke="#18B98B"
+            strokeWidth="3.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          {/* Panah bawah tebal (krem) */}
+          <path
+            d="M11 26L18 19L25 26"
+            stroke="#F4F5E4"
+            strokeWidth="4.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M18 20.5V31"
+            stroke="#F4F5E4"
+            strokeWidth="4.2"
+            strokeLinecap="round"
+          />
+        </svg>
+      </span>
       <span className="flex flex-col leading-none">
-        <span className="font-black text-[15px] tracking-[0.06em] text-[#5A9A77]">
+        <span className="font-black text-[17px] tracking-[0.04em] text-[#18B98B]">
           GROW
         </span>
-        <span className="font-bold text-[10px] tracking-[0.22em] text-[#5A9A77] mt-0.5">
+        <span className="font-bold text-[10px] tracking-[0.34em] text-[#262323] mt-0.5">
           BARENG
         </span>
       </span>
@@ -147,11 +158,11 @@ const THEME_CONFIG: Record<
   grow: {
     headerBg: "bg-white/95",
     border: "border-slate-200/80",
-    linkText: "text-slate-600 hover:text-[#2D6246]",
-    linkActive: "text-[#2D6246] bg-[#5A9A77]/10",
-    ctaBg: "bg-[#5A9A77] hover:bg-[#498263] text-white",
-    ctaHref: "/kolaborasi",
-    ctaLabel: "Kolaborasi",
+    linkText: "text-slate-600 hover:text-[#128C68]",
+    linkActive: "text-[#128C68] bg-[#18B98B]/10",
+    ctaBg: "bg-[#262323] hover:bg-[#128C68] text-white",
+    ctaHref: "/#pilih-mana",
+    ctaLabel: "Bingung Pilih?",
     homeHref: "/",
     logo: <GrowBarengLogo />,
     links: [
@@ -160,7 +171,7 @@ const THEME_CONFIG: Record<
       { href: "/berani-mulai-festival", label: "Berani Mulai" },
       { href: "/volunteer", label: "Volunteer" },
     ],
-    mobileBtn: "text-[#353838] border-slate-200 bg-slate-50",
+    mobileBtn: "text-[#262323] border-slate-200 bg-slate-50",
     mobileBg: "bg-white border-slate-200",
   },
   baca: {
@@ -204,8 +215,8 @@ const THEME_CONFIG: Record<
     linkText: "text-white/75 hover:text-white",
     linkActive: "text-[#FFDE59] bg-white/10",
     ctaBg: "bg-[#FFDE59] hover:bg-[#F5D242] text-[#292C52]",
-    ctaHref: "/kolaborasi",
-    ctaLabel: "Kolaborasi",
+    ctaHref: "https://instagram.com/beranimulaifest",
+    ctaLabel: "Pantau IG",
     homeHref: "/berani-mulai-festival",
     logo: <BeraniMulaiLogo />,
     links: [
@@ -223,6 +234,7 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const theme = getTheme(pathname);
   const config = THEME_CONFIG[theme];
+  const isExternalCta = config.ctaHref.startsWith("http");
 
   return (
     <header
@@ -252,12 +264,24 @@ export default function Navbar() {
               </Link>
             );
           })}
-          <Link
-            href={config.ctaHref}
-            className={`ml-3 px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition ${config.ctaBg}`}
-          >
-            {config.ctaLabel}
-          </Link>
+
+          {isExternalCta ? (
+            <a
+              href={config.ctaHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`ml-3 px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition ${config.ctaBg}`}
+            >
+              {config.ctaLabel}
+            </a>
+          ) : (
+            <Link
+              href={config.ctaHref}
+              className={`ml-3 px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition ${config.ctaBg}`}
+            >
+              {config.ctaLabel}
+            </Link>
+          )}
         </nav>
 
         <button
@@ -307,13 +331,25 @@ export default function Navbar() {
               </Link>
             );
           })}
-          <Link
-            href={config.ctaHref}
-            onClick={() => setMenuOpen(false)}
-            className={`block mt-2 px-4 py-3 rounded-xl text-sm font-bold text-center transition ${config.ctaBg}`}
-          >
-            {config.ctaLabel}
-          </Link>
+          {isExternalCta ? (
+            <a
+              href={config.ctaHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMenuOpen(false)}
+              className={`block mt-2 px-4 py-3 rounded-xl text-sm font-bold text-center transition ${config.ctaBg}`}
+            >
+              {config.ctaLabel}
+            </a>
+          ) : (
+            <Link
+              href={config.ctaHref}
+              onClick={() => setMenuOpen(false)}
+              className={`block mt-2 px-4 py-3 rounded-xl text-sm font-bold text-center transition ${config.ctaBg}`}
+            >
+              {config.ctaLabel}
+            </Link>
+          )}
         </div>
       )}
     </header>
