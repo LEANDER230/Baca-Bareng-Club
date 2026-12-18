@@ -2,7 +2,12 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { BacaBarengLogo } from "./components/Navbar";
+import {
+  GrowBarengLogo,
+  BacaBarengLogo,
+  HoursAndMilesLogo,
+  BeraniMulaiLogo,
+} from "./components/Navbar";
 import { fetchQuota } from "./lib/submitRegistration";
 
 export default function HomePage() {
@@ -24,78 +29,90 @@ export default function HomePage() {
       });
   }, []);
 
-  const isOfflineFull = Boolean(quota?.offline?.isFull);
-  const isOnlineFull = Boolean(quota?.online?.isFull);
+  const totalBbcRemaining =
+    (quota?.online?.remaining ?? 0) + (quota?.offline?.remaining ?? 0);
 
   return (
-    <div className="pb-14 sm:pb-20">
-      {/* 1. HERO SECTION */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#E8F7FF] via-[#F5FBFF] to-white pt-8 pb-8 sm:pt-14 sm:pb-14">
-        <div className="max-w-6xl mx-auto px-5 sm:px-6 grid lg:grid-cols-12 gap-7 lg:gap-12 items-center">
-          <div className="lg:col-span-7">
-            <span className="inline-block bg-[#D4F0FF] text-[#0E5A8A] text-xs font-bold px-3.5 py-1.5 rounded-full mb-4">
-              Komunitas Baca &amp; Self-Growth Anak Muda
+    <div className="bg-white text-[#353838] pb-16 sm:pb-24 overflow-x-hidden">
+      {/* 1. HERO SECTION GROW BARENG */}
+      <section className="relative bg-gradient-to-b from-[#EDF6F0] via-[#F7FBF8] to-white pt-8 pb-10 sm:pt-14 sm:pb-16 border-b border-[#5A9A77]/10">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="lg:col-span-7 min-w-0">
+            <span className="inline-flex items-center gap-2 bg-[#5A9A77]/15 text-[#2D6246] text-xs font-extrabold px-3.5 py-1.5 rounded-full mb-4">
+              <span className="w-2 h-2 rounded-full bg-[#5A9A77] animate-pulse" />
+              <span>Ekosistem Self-Development Anak Muda</span>
             </span>
 
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-[#0B2D48] leading-[1.15] tracking-tight mb-4">
-              Baca Bareng, <br />
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-[#353838] leading-[1.14] tracking-tight mb-4">
+              Berani Mulai, <br />
               Tumbuh Bareng, <br />
-              <span className="text-[#35B6F5]">Kasih Impact Bareng.</span>
+              <span className="text-[#5A9A77]">Berdampak Bersama.</span>
             </h1>
 
             <p className="text-slate-600 text-sm sm:text-lg leading-relaxed max-w-xl mb-6 sm:mb-8">
-              Membaca bukan cuma soal menyelesaikan halaman buku, tapi tentang apa yang bertumbuh 
-              di dalam dirimu setelahnya. Yuk, bangun kebiasaan baca yang seru dan konsisten bersama 
-              ribuan <strong>Growmates</strong> lainnya.
+              Satu pintu untuk seluruh ruang tumbuh <strong>Grow Bareng</strong>. Mulai dari
+              membangun kebiasaan membaca, olahraga santai &amp; <em>networking</em>, hingga
+              festival keberanian tahunan.
             </p>
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-              <Link
-                href="/30-day-challenge"
-                className="bg-[#4CC3FA] hover:bg-[#33B5F2] text-white font-bold px-6 py-3.5 sm:px-7 sm:py-4 rounded-2xl shadow-lg shadow-[#4CC3FA]/30 transition flex items-center justify-center"
+              <a
+                href="#pilih-ip"
+                className="bg-[#5A9A77] hover:bg-[#498263] text-white font-extrabold px-6 py-3.5 sm:px-7 sm:py-4 rounded-2xl shadow-lg shadow-[#5A9A77]/25 transition text-center text-sm sm:text-base"
               >
-                <span>Ikut 30 Day Challenge</span>
-              </Link>
+                Jelajahi Program &amp; Daftar
+              </a>
               <Link
-                href="/digital-detox"
-                className="bg-white hover:bg-[#F0F9FF] text-[#0B2D48] border border-[#BCE6FF] font-bold px-6 py-3.5 sm:px-7 sm:py-4 rounded-2xl transition flex items-center justify-center"
+                href="/volunteer"
+                className="bg-white hover:bg-[#F4F9F6] text-[#353838] border border-[#5A9A77]/30 font-extrabold px-6 py-3.5 sm:px-7 sm:py-4 rounded-2xl transition text-center text-sm sm:text-base"
               >
-                <span>Ikut Digital Detox Vol. 8</span>
+                Gabung Jadi Volunteer
               </Link>
             </div>
           </div>
 
-          {/* KARTU IDENTITAS */}
-          <div className="lg:col-span-5">
-            <div className="bg-white rounded-3xl border border-[#CBEBFF] shadow-lg shadow-[#4CC3FA]/10 p-6 sm:p-8">
-              <div className="flex items-center justify-between mb-5">
-                <BacaBarengLogo size="md" />
-                <span className="text-xs font-bold text-[#0E5A8A] bg-[#E8F7FF] px-3 py-1 rounded-full">
-                  11+ Batches
+          {/* KARTU RINGKASAN EKOSISTEM */}
+          <div className="lg:col-span-5 min-w-0">
+            <div className="bg-white rounded-3xl border border-[#5A9A77]/20 shadow-lg shadow-[#5A9A77]/10 p-6 sm:p-8">
+              <div className="flex items-center justify-between gap-2 mb-5">
+                <GrowBarengLogo size="md" />
+                <span className="text-[11px] font-extrabold text-[#00657F] bg-[#00657F]/10 px-3 py-1 rounded-full whitespace-nowrap">
+                  Sejak 2022
                 </span>
               </div>
 
-              <h2 className="text-lg sm:text-xl font-extrabold text-[#0B2D48] mb-2.5">
-                Kenapa Baca Bareng Club Hadir?
+              <h2 className="text-lg sm:text-xl font-extrabold text-[#353838] mb-2">
+                Ruang Aman untuk Berani Mulai
               </h2>
               <p className="text-sm text-slate-600 leading-relaxed mb-5">
-                Data PISA 2022 mencatat baru <strong>25%</strong> pelajar Indonesia mencapai standar 
-                minimum literasi membaca. Kami menciptakan ruang aman agar membaca terasa ringan, 
-                menyenangkan, dan relevan bagi generasi muda usia 18–30 tahun.
+                Kami percaya pengembangan diri bukan tentang menjadi sempurna, melainkan tentang
+                berani memulai dan konsisten bertumbuh bersama komunitas yang suportif.
               </p>
 
-              <div className="grid grid-cols-3 gap-2.5 pt-4 border-t border-[#E8F7FF] text-center">
-                <div>
-                  <span className="block text-lg sm:text-2xl font-extrabold text-[#0B2D48]">40++</span>
-                  <span className="text-[11px] sm:text-xs text-slate-500 mt-0.5 block">Peserta / Batch</span>
+              <div className="grid grid-cols-3 gap-2.5 pt-4 border-t border-slate-100 text-center">
+                <div className="bg-[#F4F9F6] rounded-2xl py-3 px-2">
+                  <span className="block text-base sm:text-xl font-extrabold text-[#353838]">
+                    15K+
+                  </span>
+                  <span className="text-[10px] sm:text-[11px] font-semibold text-slate-500 mt-0.5 block">
+                    IG Followers
+                  </span>
                 </div>
-                <div>
-                  <span className="block text-lg sm:text-2xl font-extrabold text-[#35B6F5]">11+</span>
-                  <span className="text-[11px] sm:text-xs text-slate-500 mt-0.5 block">Batch Berjalan</span>
+                <div className="bg-[#F4F9F6] rounded-2xl py-3 px-2">
+                  <span className="block text-base sm:text-xl font-extrabold text-[#5A9A77]">
+                    4,8/5
+                  </span>
+                  <span className="text-[10px] sm:text-[11px] font-semibold text-slate-500 mt-0.5 block">
+                    Kepuasan
+                  </span>
                 </div>
-                <div>
-                  <span className="block text-lg sm:text-2xl font-extrabold text-[#0B2D48]">68,4%</span>
-                  <span className="text-[11px] sm:text-xs text-slate-500 mt-0.5 block">Pembaca Aktif</span>
+                <div className="bg-[#F4F9F6] rounded-2xl py-3 px-2">
+                  <span className="block text-base sm:text-xl font-extrabold text-[#00657F]">
+                    100+
+                  </span>
+                  <span className="text-[10px] sm:text-[11px] font-semibold text-slate-500 mt-0.5 block">
+                    Alumni Tim
+                  </span>
                 </div>
               </div>
             </div>
@@ -103,275 +120,202 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. PILIH PROGRAM */}
-      <section className="max-w-6xl mx-auto px-5 sm:px-6 pt-4 pb-10 sm:py-12">
-        <div className="max-w-2xl mb-6 sm:mb-8">
-          <span className="text-[#35B6F5] font-bold text-xs sm:text-sm uppercase tracking-wider">
-            Program Utama
+      {/* 2. PILIH IP / RUANG TUMBUH (JALUR PESERTA) */}
+      <section id="pilih-ip" className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 sm:pt-16 pb-10">
+        <div className="max-w-2xl mb-7 sm:mb-10">
+          <span className="text-[#5A9A77] font-extrabold text-xs sm:text-sm uppercase tracking-wider">
+            Ekosistem Grow Bareng
           </span>
-          <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0B2D48] mt-1 mb-2">
-            Pilih Ruang Tumbuh Kamu
+          <h2 className="text-2xl sm:text-4xl font-extrabold text-[#353838] mt-1 mb-2 leading-tight">
+            Pilih Pengalaman yang Kamu Butuhkan
           </h2>
           <p className="text-slate-500 text-sm sm:text-base leading-relaxed">
-            Tersedia kelas rutin online setiap pagi dan sesi tatap muka langsung di taman. Klik kartu program untuk melihat detail lengkapnya.
+            Setiap komunitas punya warna dan aktivitasnya sendiri. Pilih satu untuk melihat jadwal,
+            informasi lengkap, dan pendaftaran.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-5 sm:gap-7">
-          {/* KARTU 1: 30 DAY CHALLENGE */}
-          <Link
-            href="/30-day-challenge"
-            className="group bg-[#F4FBFF] border-2 border-[#CBEBFF] hover:border-[#4CC3FA] rounded-3xl p-6 sm:p-8 shadow-xs hover:shadow-lg hover:shadow-[#4CC3FA]/15 transition-all flex flex-col justify-between"
-          >
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+          {/* IP 1: BACA BARENG CLUB */}
+          <div className="group bg-[#F4FAFC] border-2 border-[#BFDAE4] hover:border-[#28A9EB] rounded-3xl p-6 flex flex-col justify-between transition-all shadow-xs hover:shadow-lg hover:shadow-[#BFDAE4]/40">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-                <span className="bg-white text-[#0E5A8A] text-[11px] sm:text-xs font-bold px-3 py-1 rounded-full border border-[#CBEBFF]">
-                  ONLINE (ZOOM &amp; WHATSAPP)
+                <span className="bg-white text-[#0B2D48] text-[11px] font-extrabold px-3 py-1 rounded-full border border-[#BFDAE4]">
+                  Literasi &amp; Kenal Diri
                 </span>
                 {loadingQuota ? (
-                  <span className="bg-white text-slate-500 text-[11px] sm:text-xs font-bold px-3 py-1 rounded-full border border-[#CBEBFF]">
-                    Memuat slot...
-                  </span>
-                ) : isOnlineFull ? (
-                  <span className="bg-slate-200 text-slate-700 text-[11px] sm:text-xs font-extrabold px-3 py-1 rounded-full">
-                    Kuota Batch Ini Penuh
+                  <span className="inline-flex items-center gap-1.5 bg-white text-slate-400 text-[11px] font-bold px-3 py-1 rounded-full border border-[#BFDAE4] animate-pulse">
+                    <span className="w-1.5 h-1.5 rounded-full bg-slate-300" />
+                    <span>Memuat kuota</span>
                   </span>
                 ) : (
-                  <span className="bg-amber-100 text-amber-800 text-[11px] sm:text-xs font-extrabold px-3 py-1 rounded-full">
-                    Sisa {quota.online.remaining} dari {quota.online.total} Slot
+                  <span className="bg-[#FFDE59] text-[#0B2D48] text-[11px] font-extrabold px-3 py-1 rounded-full">
+                    {totalBbcRemaining > 0 ? `${totalBbcRemaining} Slot/Kursi` : "Cek Batch"}
                   </span>
                 )}
               </div>
 
-              <h3 className="text-xl sm:text-2xl font-extrabold text-[#0B2D48] mb-2.5 group-hover:text-[#28A9EB] transition">
-                30 Day Morning Reading Challenge
-              </h3>
-              <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
-                Bangun jam 05.00 WIB dan baca buku bareng selama 30 hari penuh. Didampingi mentor 
-                harian, <em>journaling</em>, <em>1 Day 1 Insight</em>, dan sesi diskusi hangat di pagi hari.
+              <div className="mb-3">
+                <BacaBarengLogo size="md" />
+              </div>
+              <p className="text-slate-600 text-sm leading-relaxed mb-5">
+                Membangun kebiasaan membaca dan refleksi diri lewat{" "}
+                <strong>30 Day Challenge</strong> (online jam 05.00 WIB) dan{" "}
+                <strong>Digital Detox</strong> (offline di Taman Suropati).
               </p>
             </div>
 
-            <div className="flex items-center justify-between pt-3.5 border-t border-[#D9F1FF]">
-              <span className="font-bold text-sm text-[#0E5A8A]">Buka Halaman Program</span>
-              <span className="w-8 h-8 rounded-full bg-white text-[#35B6F5] group-hover:bg-[#4CC3FA] group-hover:text-white flex items-center justify-center font-extrabold shadow-2xs transition">
-                →
-              </span>
+            <div className="space-y-2.5 pt-4 border-t border-[#BFDAE4]/60">
+              <Link
+                href="/baca-bareng"
+                className="w-full inline-flex items-center justify-center bg-[#0B2D48] hover:bg-[#143F63] text-white text-xs sm:text-sm font-extrabold py-3 px-4 rounded-2xl transition"
+              >
+                Buka Baca Bareng Club
+              </Link>
+              <div className="grid grid-cols-2 gap-2">
+                <Link
+                  href="/30-day-challenge"
+                  className="text-center bg-white hover:bg-[#E8F7FF] text-[#0B2D48] border border-[#BFDAE4] text-[11px] font-extrabold py-2 px-2 rounded-xl transition"
+                >
+                  30 Day Challenge
+                </Link>
+                <Link
+                  href="/digital-detox"
+                  className="text-center bg-white hover:bg-[#E8F7FF] text-[#0B2D48] border border-[#BFDAE4] text-[11px] font-extrabold py-2 px-2 rounded-xl transition"
+                >
+                  Digital Detox
+                </Link>
+              </div>
             </div>
-          </Link>
+          </div>
 
-          {/* KARTU 2: DIGITAL DETOX Vol. 8 */}
-          <Link
-            href="/digital-detox"
-            className="group bg-[#F4FBFF] border-2 border-[#CBEBFF] hover:border-[#4CC3FA] rounded-3xl p-6 sm:p-8 shadow-xs hover:shadow-lg hover:shadow-[#4CC3FA]/15 transition-all flex flex-col justify-between"
-          >
+          {/* IP 2: HOURS & MILES */}
+          <div className="group bg-[#FFF9F0] border-2 border-[#FBB040]/50 hover:border-[#E85731] rounded-3xl p-6 flex flex-col justify-between transition-all shadow-xs hover:shadow-lg hover:shadow-[#FBB040]/25">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-                <span className="bg-white text-[#0E5A8A] text-[11px] sm:text-xs font-bold px-3 py-1 rounded-full border border-[#CBEBFF]">
-                  OFFLINE (TAMAN SUROPATI)
+                <span className="bg-white text-[#9A3412] text-[11px] font-extrabold px-3 py-1 rounded-full border border-[#FBB040]/60">
+                  Sport &amp; Networking
                 </span>
-                {loadingQuota ? (
-                  <span className="bg-white text-slate-500 text-[11px] sm:text-xs font-bold px-3 py-1 rounded-full border border-[#CBEBFF]">
-                    Memuat kursi...
-                  </span>
-                ) : isOfflineFull ? (
-                  <span className="bg-slate-200 text-slate-700 text-[11px] sm:text-xs font-extrabold px-3 py-1 rounded-full">
-                    Kuota Batch Ini Penuh
-                  </span>
-                ) : (
-                  <span className="bg-rose-100 text-rose-700 text-[11px] sm:text-xs font-extrabold px-3 py-1 rounded-full">
-                    Terbatas! Sisa {quota.offline.remaining} dari {quota.offline.total} Kursi
-                  </span>
-                )}
+                <span className="bg-[#FBB040]/25 text-[#9A3412] text-[11px] font-extrabold px-3 py-1 rounded-full">
+                  50+ Peserta/Event
+                </span>
               </div>
 
-              <h3 className="text-xl sm:text-2xl font-extrabold text-[#0B2D48] mb-2.5 group-hover:text-[#28A9EB] transition">
-                Digital Detox Vol. 8: Silent Reading
-              </h3>
-              <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
-                Minggu, 20 Desember 2026 di Taman Suropati, Jakarta Pusat. Simpan sejenak ponselmu 
-                dan nikmati waktu membaca buku fisik langsung di ruang terbuka hijau bersama teman-teman baru.
+              <div className="mb-3">
+                <HoursAndMilesLogo size="md" />
+              </div>
+              <p className="text-slate-600 text-sm leading-relaxed mb-5">
+                <em>10% Sport, 10% Networking, 80% Have Fun.</em> Ruang bergerak santai melalui{" "}
+                <strong>Running &amp; Networking</strong> mingguan dan trip alam{" "}
+                <strong>Back to Nature</strong>.
               </p>
             </div>
 
-            <div className="flex items-center justify-between pt-3.5 border-t border-[#D9F1FF]">
-              <span className="font-bold text-sm text-[#0E5A8A]">Buka Halaman Event</span>
-              <span className="w-8 h-8 rounded-full bg-white text-[#35B6F5] group-hover:bg-[#4CC3FA] group-hover:text-white flex items-center justify-center font-extrabold shadow-2xs transition">
-                →
-              </span>
+            <div className="pt-4 border-t border-[#FBB040]/40">
+              <Link
+                href="/hours-and-miles"
+                className="w-full inline-flex items-center justify-center bg-[#E85731] hover:bg-[#C94422] text-white text-xs sm:text-sm font-extrabold py-3 px-4 rounded-2xl transition"
+              >
+                Lihat Hours &amp; Miles
+              </Link>
             </div>
+          </div>
+
+          {/* IP 3: BERANI MULAI FESTIVAL */}
+          <div className="group bg-[#FBF4F2] border-2 border-[#292C52]/20 hover:border-[#E85731] rounded-3xl p-6 flex flex-col justify-between transition-all shadow-xs hover:shadow-lg hover:shadow-[#292C52]/15">
+            <div>
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <span className="bg-[#292C52] text-[#FFDE59] text-[11px] font-extrabold px-3 py-1 rounded-full">
+                  Annual Festival
+                </span>
+                <span className="bg-[#E85731]/15 text-[#B93818] text-[11px] font-extrabold px-3 py-1 rounded-full">
+                  Oktober 2027
+                </span>
+              </div>
+
+              <div className="mb-3">
+                <BeraniMulaiLogo size="md" />
+              </div>
+              <p className="text-slate-600 text-sm leading-relaxed mb-5">
+                Perayaan tahunan untuk menjembatani jarak antara niat dan aksi. Menghadirkan{" "}
+                <strong>Tembok Keberanian</strong>, <em>booth experience</em>, dan rangkaian{" "}
+                <em>Goes to Festival</em>.
+              </p>
+            </div>
+
+            <div className="pt-4 border-t border-[#292C52]/15">
+              <Link
+                href="/berani-mulai-festival"
+                className="w-full inline-flex items-center justify-center bg-[#292C52] hover:bg-[#1D203D] text-white text-xs sm:text-sm font-extrabold py-3 px-4 rounded-2xl transition"
+              >
+                Lihat Berani Mulai Fest
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. PAST COLLABORATORS */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10 pb-10">
+        <div className="bg-[#F7FBF8] border border-[#5A9A77]/20 rounded-3xl p-6 sm:p-10 text-center">
+          <p className="text-xs font-extrabold uppercase tracking-widest text-[#5A9A77] mb-6">
+            Brand &amp; Komunitas yang Pernah Berkolaborasi
+          </p>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 items-center justify-items-center mb-7">
+            {[
+              "Gramedia Digital",
+              "English Academy",
+              "MySkill",
+              "Lemonilo",
+              "Ruangguru",
+              "Finetiks",
+              "Cressida",
+              "Somethinc",
+              "Campina",
+              "Glico",
+            ].map((brand) => (
+              <div
+                key={brand}
+                className="w-full h-12 sm:h-14 px-3 rounded-2xl bg-white border border-[#5A9A77]/15 flex items-center justify-center text-center"
+              >
+                <span className="text-xs sm:text-sm font-extrabold text-[#353838]/85 truncate">
+                  {brand}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          <Link
+            href="/kolaborasi"
+            className="inline-flex items-center justify-center bg-[#00657F] hover:bg-[#004F64] text-white text-xs sm:text-sm font-extrabold px-6 py-3 rounded-2xl transition"
+          >
+            Ajukan Kolaborasi Brand
           </Link>
         </div>
       </section>
 
-      {/* 3. TIGA PILAR BACA BARENG CLUB */}
-      <section className="bg-[#F4FBFF] py-10 sm:py-14 border-y border-[#DCF2FF]">
-        <div className="max-w-6xl mx-auto px-5 sm:px-6">
-          <div className="text-center max-w-xl mx-auto mb-7 sm:mb-10">
-            <span className="text-[#35B6F5] font-bold text-xs sm:text-sm uppercase tracking-wider">
-              Cara Kami Bertumbuh
+      {/* 4. PINTU KHUSUS VOLUNTEER & EKOSISTEM INTERNAL */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-2">
+        <div className="bg-[#353838] text-white rounded-3xl p-6 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="max-w-xl">
+            <span className="inline-block bg-[#5A9A77] text-white text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
+              Untuk Calon Tim &amp; Volunteer
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B2D48] mt-1">
-              Tiga Pilar Baca Bareng Club
+            <h2 className="text-xl sm:text-2xl font-extrabold leading-snug mb-2">
+              Ingin Tahu Lebih Dalam Dapur Grow Bareng?
             </h2>
+            <p className="text-xs sm:text-sm text-white/75 leading-relaxed">
+              Pelajari 5 tahap perjalanan Grow Bareng, program ekosistem (Growth Talk, Grow Connect,
+              KAMAR, PAGAR), dan cara bergabung menjadi volunteer bersama 100+ alumni tim kami.
+            </p>
           </div>
-
-          <div className="grid md:grid-cols-3 gap-4 sm:gap-6">
-            <div className="bg-white p-6 sm:p-7 rounded-3xl border border-[#D9F1FF]">
-              <div className="w-9 h-9 rounded-2xl bg-[#E8F7FF] text-[#28A9EB] font-extrabold text-sm flex items-center justify-center mb-3.5">
-                01
-              </div>
-              <h3 className="text-base sm:text-lg font-extrabold text-[#0B2D48] mb-1.5">Mindset Baru</h3>
-              <p className="text-sm text-slate-600 leading-relaxed">
-                Membaca bukan aktivitas yang kaku atau membosankan, melainkan gaya hidup yang relevan, menyenangkan, dan memperkaya sudut pandang.
-              </p>
-            </div>
-
-            <div className="bg-white p-6 sm:p-7 rounded-3xl border border-[#D9F1FF]">
-              <div className="w-9 h-9 rounded-2xl bg-[#E8F7FF] text-[#28A9EB] font-extrabold text-sm flex items-center justify-center mb-3.5">
-                02
-              </div>
-              <h3 className="text-base sm:text-lg font-extrabold text-[#0B2D48] mb-1.5">Ruang Memulai</h3>
-              <p className="text-sm text-slate-600 leading-relaxed">
-                Lingkungan yang ramah dan tanpa penghakiman bagi siapa pun, termasuk bagi kamu yang baru saja ingin memulai kebiasaan membaca dari nol.
-              </p>
-            </div>
-
-            <div className="bg-white p-6 sm:p-7 rounded-3xl border border-[#D9F1FF]">
-              <div className="w-9 h-9 rounded-2xl bg-[#E8F7FF] text-[#28A9EB] font-extrabold text-sm flex items-center justify-center mb-3.5">
-                03
-              </div>
-              <h3 className="text-base sm:text-lg font-extrabold text-[#0B2D48] mb-1.5">Pendampingan</h3>
-              <p className="text-sm text-slate-600 leading-relaxed">
-                Konsistensi jauh lebih mudah dijaga ketika dilakukan bersama-sama dengan jadwal teratur, mentor, dan teman seperjalanan.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. PAST COLLABORATORS */}
-      <section className="max-w-6xl mx-auto px-5 sm:px-6 pt-10 sm:pt-14">
-        <div className="bg-white border border-[#CBEBFF] rounded-3xl p-6 sm:p-11 text-center shadow-xs">
-          <p className="text-xs font-bold uppercase tracking-widest text-[#5694BA] mb-6">
-            Our Past Collaborators
-          </p>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4 items-center justify-items-center mb-8">
-            <div className="w-full h-14 sm:h-16 px-3 rounded-2xl bg-slate-50/80 border border-slate-100 flex items-center justify-center gap-2 overflow-hidden">
-              <span className="w-7 h-7 shrink-0 rounded-lg bg-[#00529C] text-white font-black text-sm flex items-center justify-center">
-                G
-              </span>
-              <div className="text-left leading-none">
-                <span className="block font-extrabold text-xs sm:text-sm text-[#00529C]">Gramedia</span>
-                <span className="block text-[8px] sm:text-[9px] font-bold tracking-wider text-slate-500 mt-0.5">DIGITAL</span>
-              </div>
-            </div>
-
-            <div className="w-full h-14 sm:h-16 px-3 rounded-2xl bg-slate-50/80 border border-slate-100 flex items-center justify-center gap-2 overflow-hidden">
-              <span className="w-7 h-7 shrink-0 rounded-full bg-[#E11D48] text-white font-black text-[10px] flex items-center justify-center">
-                EA
-              </span>
-              <div className="text-left leading-none">
-                <span className="block font-extrabold text-[10px] sm:text-xs text-[#1E1B4B]">ENGLISH ACADEMY</span>
-                <span className="block text-[8px] sm:text-[9px] font-semibold text-slate-500 mt-0.5">By Ruangguru</span>
-              </div>
-            </div>
-
-            <div className="w-full h-14 sm:h-16 px-3 rounded-2xl bg-slate-50/80 border border-slate-100 flex items-center justify-center overflow-hidden">
-              <span className="font-extrabold text-lg sm:text-xl tracking-tight text-[#0D9488]">
-                MySkill
-              </span>
-            </div>
-
-            <div className="w-full h-14 sm:h-16 px-3 rounded-2xl bg-slate-50/80 border border-slate-100 flex items-center justify-center overflow-hidden">
-              <span className="font-black text-lg sm:text-xl tracking-tight text-[#65A30D]">
-                lemonilo
-              </span>
-            </div>
-
-            <div className="w-full h-14 sm:h-16 px-3 rounded-2xl bg-slate-50/80 border border-slate-100 flex items-center justify-center overflow-hidden">
-              <span className="font-bold text-xs sm:text-base tracking-[0.14em] sm:tracking-[0.2em] text-[#DC2626] uppercase">
-                CRESSIDA
-              </span>
-            </div>
-
-            <div className="w-full h-14 sm:h-16 px-3 rounded-2xl bg-slate-50/80 border border-slate-100 flex items-center justify-center gap-2 overflow-hidden">
-              <span className="w-7 h-7 shrink-0 rounded-lg bg-[#6D28D9] text-white font-black text-xs flex items-center justify-center">
-                C
-              </span>
-              <span className="font-black text-sm sm:text-base text-[#4C1D95]">CRiB</span>
-            </div>
-
-            <div className="w-full h-14 sm:h-16 px-3 rounded-2xl bg-slate-50/80 border border-slate-100 flex items-center justify-center overflow-hidden">
-              <span className="font-light text-xs sm:text-base tracking-[0.1em] sm:tracking-[0.18em] text-slate-800 uppercase">
-                COVER<strong className="font-extrabold">MAKE</strong>
-              </span>
-            </div>
-
-            <div className="w-full h-14 sm:h-16 px-3 rounded-2xl bg-slate-50/80 border border-slate-100 flex items-center justify-center gap-2 overflow-hidden">
-              <span className="w-7 h-7 shrink-0 rounded-full bg-slate-900 text-white font-serif italic font-bold text-xs flex items-center justify-center">
-                B
-              </span>
-              <span className="font-serif font-bold text-sm sm:text-base text-slate-900">Beauvrys</span>
-            </div>
-
-            <div className="w-full h-14 sm:h-16 px-3 rounded-2xl bg-slate-50/80 border border-slate-100 flex items-center justify-center overflow-hidden">
-              <div className="leading-none text-left">
-                <span className="block font-bold text-sm sm:text-base text-[#0891B2]">ruang</span>
-                <span className="block font-bold text-sm sm:text-base text-[#0891B2] -mt-1">guru</span>
-              </div>
-            </div>
-
-            <div className="w-full h-14 sm:h-16 px-3 rounded-2xl bg-slate-50/80 border border-slate-100 flex items-center justify-center gap-2 overflow-hidden">
-              <span className="w-6 h-6 shrink-0 rounded-md bg-[#0284C7] text-white font-black text-xs flex items-center justify-center">
-                F
-              </span>
-              <span className="font-extrabold text-xs sm:text-base tracking-wider text-[#0F172A] uppercase">
-                FINETIKS
-              </span>
-            </div>
-
-            <div className="w-full h-14 sm:h-16 px-3 rounded-2xl bg-slate-50/80 border border-slate-100 flex items-center justify-center overflow-hidden">
-              <span className="px-2.5 py-1 rounded-full bg-[#5EEAD4]/35 text-[#0F766E] font-extrabold text-[10px] sm:text-[11px] tracking-wide uppercase">
-                KACAMATAMOO
-              </span>
-            </div>
-
-            <div className="w-full h-14 sm:h-16 px-3 rounded-2xl bg-slate-50/80 border border-slate-100 flex items-center justify-center overflow-hidden">
-              <span className="font-black text-xs sm:text-sm tracking-[0.14em] sm:tracking-[0.24em] text-slate-950 uppercase">
-                SOMETHINC
-              </span>
-            </div>
-
-            <div className="w-full h-14 sm:h-16 px-3 rounded-2xl bg-slate-50/80 border border-slate-100 flex items-center justify-center overflow-hidden">
-              <span className="px-3.5 py-1 rounded-full bg-[#1D4ED8] text-amber-300 font-extrabold italic text-sm sm:text-base">
-                Campina
-              </span>
-            </div>
-
-            <div className="w-full h-14 sm:h-16 px-3 rounded-2xl bg-slate-50/80 border border-slate-100 flex items-center justify-center overflow-hidden">
-              <span className="font-extrabold text-base sm:text-lg text-[#F59E0B]">
-                bosshire
-              </span>
-            </div>
-
-            <div className="w-full h-14 sm:h-16 px-3 rounded-2xl bg-slate-50/80 border border-slate-100 flex items-center justify-center overflow-hidden col-span-2 sm:col-span-1">
-              <span className="font-black italic text-xl sm:text-2xl text-[#E11D48]">
-                Glico
-              </span>
-            </div>
-          </div>
-
-          <div className="pt-6 border-t border-[#E8F7FF] flex justify-center">
-            <Link
-              href="/kolaborasi"
-              className="w-full sm:w-auto bg-[#0B2D48] hover:bg-[#123E61] text-white text-sm font-bold px-7 py-3.5 rounded-2xl transition inline-flex items-center justify-center gap-2"
-            >
-              <span>Kolaborasi Brand &amp; Media Partner</span>
-              <span>→</span>
-            </Link>
-          </div>
+          <Link
+            href="/volunteer"
+            className="w-full md:w-auto shrink-0 bg-[#5A9A77] hover:bg-[#498263] text-white font-extrabold text-sm px-6 py-3.5 rounded-2xl text-center transition"
+          >
+            Buka Halaman Volunteer
+          </Link>
         </div>
       </section>
     </div>
