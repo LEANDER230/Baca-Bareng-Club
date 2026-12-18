@@ -1,3 +1,16 @@
+./app/page.tsx:78:33
+Type error: Property 'size' does not exist on type 'IntrinsicAttributes'.
+> 78 | <GrowBarengLogo size="md" />
+```
+
+Ini terjadi karena di `Navbar.tsx` yang baru, komponen logo (`GrowBarengLogo`, `BacaBarengLogo`, dll.) **tidak lagi menerima properti `size`** — sementara di GitHub, file `app/page.tsx` (dan mungkin halaman lama seperti `30-day-challenge` atau `digital-detox`) masih memanggil `<GrowBarengLogo size="md"/>`[cite: 59].
+
+### Solusi Paling Cepat (1 File Saja)
+Cukup tambahkan kembali properti opsional `size?: "sm" | "md" | "lg"` ke keempat logo di **`app/components/Navbar.tsx`** supaya semua file lama maupun baru bisa langsung *build* tanpa error.
+
+Buka **`app/components/Navbar.tsx`** di GitHub → klik ikon pensil → **`Ctrl + A`** → **`Delete`** → tempel kode ini → **Commit changes**:
+
+```tsx
 "use client";
 
 import React, { useState } from "react";
@@ -5,6 +18,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 type BrandTheme = "grow" | "baca" | "hours" | "festival";
+type LogoProps = { size?: "sm" | "md" | "lg" };
 
 function getTheme(pathname: string): BrandTheme {
   if (
@@ -23,13 +37,22 @@ function getTheme(pathname: string): BrandTheme {
   return "grow";
 }
 
-export function GrowBarengLogo() {
+export function GrowBarengLogo({ size = "md" }: LogoProps) {
+  const badgeClass =
+    size === "sm" ? "w-7 h-7" : size === "lg" ? "w-11 h-11" : "w-9 h-9";
+  const iconClass =
+    size === "sm" ? "w-5 h-5" : size === "lg" ? "w-7 h-7" : "w-6 h-6";
+  const topText =
+    size === "sm" ? "text-[13px]" : size === "lg" ? "text-[20px]" : "text-[17px]";
+  const bottomText =
+    size === "sm" ? "text-[8px]" : size === "lg" ? "text-[12px]" : "text-[10px]";
+
   return (
     <span className="inline-flex items-center gap-2.5 shrink-0 select-none">
-      {/* Ikon pohon/panah sesuai logo asli Grow Bareng dalam lencana gelap */}
-      <span className="w-9 h-9 rounded-full bg-[#262323] flex items-center justify-center shrink-0">
-        <svg className="w-6 h-6" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-          {/* Chevron paling atas (hijau emerald) */}
+      <span
+        className={`${badgeClass} rounded-full bg-[#262323] flex items-center justify-center shrink-0`}
+      >
+        <svg className={iconClass} viewBox="0 0 36 36" fill="none" aria-hidden="true">
           <path
             d="M8 14L18 5L28 14"
             stroke="#18B98B"
@@ -37,7 +60,6 @@ export function GrowBarengLogo() {
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          {/* Chevron tengah (hijau emerald) */}
           <path
             d="M7 20.5L18 11L29 20.5"
             stroke="#18B98B"
@@ -45,7 +67,6 @@ export function GrowBarengLogo() {
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          {/* Panah bawah tebal (krem) */}
           <path
             d="M11 26L18 19L25 26"
             stroke="#F4F5E4"
@@ -62,10 +83,10 @@ export function GrowBarengLogo() {
         </svg>
       </span>
       <span className="flex flex-col leading-none">
-        <span className="font-black text-[17px] tracking-[0.04em] text-[#18B98B]">
+        <span className={`font-black tracking-[0.04em] text-[#18B98B] ${topText}`}>
           GROW
         </span>
-        <span className="font-bold text-[10px] tracking-[0.34em] text-[#262323] mt-0.5">
+        <span className={`font-bold tracking-[0.34em] text-[#262323] mt-0.5 ${bottomText}`}>
           BARENG
         </span>
       </span>
@@ -73,10 +94,15 @@ export function GrowBarengLogo() {
   );
 }
 
-export function BacaBarengLogo() {
+export function BacaBarengLogo({ size = "md" }: LogoProps) {
+  const iconClass =
+    size === "sm" ? "w-7 h-7" : size === "lg" ? "w-10 h-11" : "w-8 h-9";
+  const textClass =
+    size === "sm" ? "text-[13px]" : size === "lg" ? "text-[18px]" : "text-[15px]";
+
   return (
     <span className="inline-flex items-center gap-2 shrink-0 select-none">
-      <svg className="w-8 h-9 shrink-0" viewBox="0 0 40 44" fill="none" aria-hidden="true">
+      <svg className={`${iconClass} shrink-0`} viewBox="0 0 40 44" fill="none" aria-hidden="true">
         <path
           d="M4 11L25 2.5C26.7 1.8 28.5 3.1 28.5 4.9V28.5C28.5 30 27.5 31.3 26.1 31.8L4 37.5V11Z"
           fill="#6FD3FA"
@@ -93,17 +119,24 @@ export function BacaBarengLogo() {
           fillOpacity="0.45"
         />
       </svg>
-      <span className="font-extrabold text-[15px] tracking-tight text-[#0B2D48] whitespace-nowrap">
+      <span className={`font-extrabold tracking-tight text-[#0B2D48] whitespace-nowrap ${textClass}`}>
         Baca Bareng <span className="text-[#28A9EB]">Club.</span>
       </span>
     </span>
   );
 }
 
-export function HoursAndMilesLogo() {
+export function HoursAndMilesLogo({ size = "md" }: LogoProps) {
+  const badgeClass =
+    size === "sm" ? "w-7 h-7" : size === "lg" ? "w-10 h-10" : "w-8 h-8";
+  const textClass =
+    size === "sm" ? "text-[13px]" : size === "lg" ? "text-[18px]" : "text-[15px]";
+
   return (
     <span className="inline-flex items-center gap-2 shrink-0 select-none">
-      <span className="w-8 h-8 rounded-full bg-[#FBB040] flex items-center justify-center shrink-0">
+      <span
+        className={`${badgeClass} rounded-full bg-[#FBB040] flex items-center justify-center shrink-0`}
+      >
         <svg className="w-[72%] h-[72%]" viewBox="0 0 36 30" fill="none" aria-hidden="true">
           <path
             d="M4.5 23.5L11.5 9.5C12.3 7.9 14.5 7.9 15.3 9.4L18.2 14.8L21.5 11.4C22.7 10.2 24.7 10.5 25.5 12L31 22.5C31.7 23.8 30.7 25.4 29.2 25.4H6.2C4.7 25.4 3.8 23.8 4.5 23.5Z"
@@ -114,24 +147,29 @@ export function HoursAndMilesLogo() {
           />
         </svg>
       </span>
-      <span className="font-extrabold text-[15px] tracking-tight text-[#353838] whitespace-nowrap">
+      <span className={`font-extrabold tracking-tight text-[#353838] whitespace-nowrap ${textClass}`}>
         Hours <span className="text-[#E85731]">&amp; Miles</span>
       </span>
     </span>
   );
 }
 
-export function BeraniMulaiLogo() {
+export function BeraniMulaiLogo({ size = "md" }: LogoProps) {
+  const iconClass =
+    size === "sm" ? "w-6 h-7" : size === "lg" ? "w-9 h-11" : "w-7 h-9";
+  const textClass =
+    size === "sm" ? "text-[13px]" : size === "lg" ? "text-[18px]" : "text-[15px]";
+
   return (
     <span className="inline-flex items-center gap-2 shrink-0 select-none">
-      <svg className="w-7 h-9 shrink-0" viewBox="0 0 30 40" fill="none" aria-hidden="true">
+      <svg className={`${iconClass} shrink-0`} viewBox="0 0 30 40" fill="none" aria-hidden="true">
         <ellipse cx="15" cy="20" rx="12.5" ry="17" stroke="#E85731" strokeWidth="1.3" strokeOpacity="0.6" />
         <ellipse cx="15" cy="20" rx="10" ry="14" stroke="#E85731" strokeWidth="1.4" strokeDasharray="18 3" />
         <ellipse cx="15" cy="20" rx="7.5" ry="10.8" stroke="#FFDE59" strokeWidth="1.4" strokeDasharray="14 2.5" />
         <ellipse cx="15" cy="20" rx="5" ry="7.6" stroke="#E85731" strokeWidth="1.4" strokeDasharray="10 2" />
         <ellipse cx="15" cy="20" rx="2.5" ry="4.2" stroke="#FFDE59" strokeWidth="1.4" />
       </svg>
-      <span className="font-extrabold text-[15px] tracking-tight text-white whitespace-nowrap">
+      <span className={`font-extrabold tracking-tight text-white whitespace-nowrap ${textClass}`}>
         Berani Mulai <span className="text-[#FFDE59]">Fest</span>
       </span>
     </span>
