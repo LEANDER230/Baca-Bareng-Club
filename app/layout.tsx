@@ -1,6 +1,6 @@
 import React from "react";
 import Navbar, { GrowBarengLogo } from "./components/Navbar";
-
+import Footer from "./components/Footer";
 export const metadata = {
   title: "Baca Bareng Club | Komunitas Literasi & Self-Growth",
   description:
