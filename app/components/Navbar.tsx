@@ -4,174 +4,223 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-export function GrowBarengLogo({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
-  const iconClass =
-    size === "sm" ? "w-7 h-7" : size === "lg" ? "w-11 h-11" : "w-8 h-8";
-  const topText =
-    size === "sm" ? "text-xs" : size === "lg" ? "text-lg" : "text-sm";
-  const bottomText =
-    size === "sm" ? "text-[9px]" : size === "lg" ? "text-xs" : "text-[10px]";
+type BrandTheme = "grow" | "baca" | "hours" | "festival";
+
+function getTheme(pathname: string): BrandTheme {
+  if (
+    pathname.startsWith("/baca-bareng") ||
+    pathname.startsWith("/30-day-challenge") ||
+    pathname.startsWith("/digital-detox")
+  ) {
+    return "baca";
+  }
+  if (pathname.startsWith("/hours-and-miles")) {
+    return "hours";
+  }
+  if (pathname.startsWith("/berani-mulai-festival")) {
+    return "festival";
+  }
+  return "grow";
+}
+
+function BrandImage({
+  src,
+  alt,
+  fallback,
+}: {
+  src: string;
+  alt: string;
+  fallback: React.ReactNode;
+}) {
+  const [failed, setFailed] = useState(false);
+
+  if (failed) return <>{fallback}</>;
 
   return (
-    <span className="inline-flex items-center gap-2 shrink-0 select-none">
-      <svg className={`${iconClass} shrink-0`} viewBox="0 0 36 36" fill="none">
-        <path
-          d="M18 4L8.5 13.5M18 4L27.5 13.5"
-          stroke="#5A9A77"
-          strokeWidth="3.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M18 11.5L7.5 21.5M18 11.5L28.5 21.5"
-          stroke="#5A9A77"
-          strokeWidth="3.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M18 19L9 28M18 19L27 28"
-          stroke="#5A9A77"
-          strokeWidth="3.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M18 10V32"
-          stroke="#5A9A77"
-          strokeWidth="3.4"
-          strokeLinecap="round"
-        />
-      </svg>
-      <span className="flex flex-col leading-none">
-        <span className={`font-black tracking-[0.06em] text-[#5A9A77] ${topText}`}>
-          GROW
+    <img
+      src={src}
+      alt={alt}
+      onError={() => setFailed(true)}
+      className="h-8 sm:h-9 w-auto object-contain"
+    />
+  );
+}
+
+export function GrowBarengLogo() {
+  return (
+    <BrandImage
+      src="/logo-grow-bareng.png"
+      alt="Grow Bareng"
+      fallback={
+        <span className="font-extrabold text-base sm:text-lg tracking-tight text-[#2D6246]">
+          Grow <span className="text-[#5A9A77]">Bareng</span>
         </span>
-        <span className={`font-bold tracking-[0.22em] text-[#5A9A77] mt-0.5 ${bottomText}`}>
-          BARENG
+      }
+    />
+  );
+}
+
+export function BacaBarengLogo() {
+  return (
+    <BrandImage
+      src="/logo-baca-bareng.png"
+      alt="Baca Bareng Club"
+      fallback={
+        <span className="font-extrabold text-base sm:text-lg tracking-tight text-[#0B2D48]">
+          Baca Bareng <span className="text-[#28A9EB]">Club.</span>
         </span>
-      </span>
-    </span>
+      }
+    />
   );
 }
 
-export function BacaBarengLogo({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
-  const iconClass =
-    size === "sm" ? "w-7 h-7" : size === "lg" ? "w-11 h-11" : "w-9 h-9";
-  const textClass =
-    size === "sm" ? "text-[11px]" : size === "lg" ? "text-base" : "text-xs";
-
+export function HoursAndMilesLogo() {
   return (
-    <span className="inline-flex items-center gap-2 shrink-0 select-none">
-      <svg className={`${iconClass} shrink-0`} viewBox="0 0 40 44" fill="none">
-        <path
-          d="M4 11L25 2.5C26.7 1.8 28.5 3.1 28.5 4.9V28.5C28.5 30 27.5 31.3 26.1 31.8L4 37.5V11Z"
-          fill="#6FD3FA"
-          fillOpacity="0.65"
-        />
-        <path
-          d="M4 12.5C4 10.6 5.6 9 7.5 9H32.5C34.4 9 36 10.6 36 12.5V31.5C36 33.4 34.4 35 32.5 35H29.5L26.5 41.5L23.5 35H7.5C5.6 35 4 33.4 4 31.5V12.5Z"
-          fill="#49C4F6"
-          fillOpacity="0.58"
-        />
-        <path
-          d="M4 12.5C4 10.6 5.6 9 7.5 9H28.5V28.5C28.5 30 27.5 31.3 26.1 31.8L4 35V12.5Z"
-          fill="#2AB7F5"
-          fillOpacity="0.45"
-        />
-      </svg>
-      <span className={`font-extrabold text-[#0B2D48] leading-[1.08] tracking-tight ${textClass}`}>
-        <span className="block">Baca</span>
-        <span className="block">Bareng</span>
-        <span className="block">Club.</span>
-      </span>
-    </span>
+    <BrandImage
+      src="/logo-hours-and-miles.png"
+      alt="Hours & Miles"
+      fallback={
+        <span className="font-extrabold text-base sm:text-lg tracking-tight text-[#353838]">
+          Hours <span className="text-[#E85731]">&amp; Miles</span>
+        </span>
+      }
+    />
   );
 }
 
-export function HoursAndMilesLogo({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
-  const badgeClass =
-    size === "sm" ? "w-7 h-7" : size === "lg" ? "w-11 h-11" : "w-9 h-9";
-  const textClass =
-    size === "sm" ? "text-[11px]" : size === "lg" ? "text-base" : "text-xs";
-
+export function BeraniMulaiLogo() {
   return (
-    <span className="inline-flex items-center gap-2 shrink-0 select-none">
-      <span
-        className={`${badgeClass} rounded-full bg-[#FBB040] flex items-center justify-center shrink-0`}
-      >
-        <svg className="w-[72%] h-[72%]" viewBox="0 0 36 30" fill="none">
-          <path
-            d="M4.5 23.5L11.5 9.5C12.3 7.9 14.5 7.9 15.3 9.4L18.2 14.8L21.5 11.4C22.7 10.2 24.7 10.5 25.5 12L31 22.5C31.7 23.8 30.7 25.4 29.2 25.4H6.2C4.7 25.4 3.8 23.8 4.5 23.5Z"
-            stroke="#FFFFFF"
-            strokeWidth="3.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      </span>
-      <span className={`font-extrabold text-[#353838] leading-[1.08] tracking-tight ${textClass}`}>
-        <span className="block">Hours</span>
-        <span className="block">And Miles</span>
-      </span>
-    </span>
+    <BrandImage
+      src="/logo-berani-mulai.png"
+      alt="Berani Mulai Festival"
+      fallback={
+        <span className="font-extrabold text-base sm:text-lg tracking-tight text-white">
+          Berani Mulai <span className="text-[#FFDE59]">Fest</span>
+        </span>
+      }
+    />
   );
 }
 
-export function BeraniMulaiLogo({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
-  const iconClass =
-    size === "sm" ? "w-6 h-8" : size === "lg" ? "w-9 h-12" : "w-7 h-9";
-  const textClass =
-    size === "sm" ? "text-[11px]" : size === "lg" ? "text-base" : "text-xs";
-
-  return (
-    <span className="inline-flex items-center gap-2 shrink-0 select-none">
-      <svg className={`${iconClass} shrink-0`} viewBox="0 0 30 40" fill="none">
-        <ellipse cx="15" cy="20" rx="12.5" ry="17" stroke="#E85731" strokeWidth="1.2" strokeOpacity="0.45" />
-        <ellipse cx="15" cy="20" rx="10" ry="14" stroke="#E85731" strokeWidth="1.3" strokeDasharray="18 3" />
-        <ellipse cx="15" cy="20" rx="7.5" ry="10.8" stroke="#E85731" strokeWidth="1.4" strokeDasharray="14 2.5" />
-        <ellipse cx="15" cy="20" rx="5" ry="7.6" stroke="#E85731" strokeWidth="1.4" strokeDasharray="10 2" />
-        <ellipse cx="15" cy="20" rx="2.5" ry="4.2" stroke="#E85731" strokeWidth="1.4" />
-      </svg>
-      <span className={`font-extrabold text-[#E85731] leading-[1.06] tracking-tight ${textClass}`}>
-        <span className="block">Berani</span>
-        <span className="block">Mulai</span>
-        <span className="block">Festival</span>
-      </span>
-    </span>
-  );
-}
-
-const NAV_LINKS = [
-  { href: "/baca-bareng", label: "Baca Bareng" },
-  { href: "/hours-and-miles", label: "Hours & Miles" },
-  { href: "/berani-mulai-festival", label: "Berani Mulai Fest" },
-  { href: "/volunteer", label: "Volunteer" },
-];
+const THEME_CONFIG: Record<
+  BrandTheme,
+  {
+    headerBg: string;
+    border: string;
+    linkText: string;
+    linkActive: string;
+    ctaBg: string;
+    ctaHref: string;
+    ctaLabel: string;
+    homeHref: string;
+    logo: React.ReactNode;
+    links: { href: string; label: string }[];
+    mobileBtn: string;
+    mobileBg: string;
+  }
+> = {
+  grow: {
+    headerBg: "bg-white/95",
+    border: "border-slate-200/80",
+    linkText: "text-slate-600 hover:text-[#2D6246]",
+    linkActive: "text-[#2D6246] bg-[#5A9A77]/10",
+    ctaBg: "bg-[#5A9A77] hover:bg-[#498263] text-white",
+    ctaHref: "/kolaborasi",
+    ctaLabel: "Kolaborasi",
+    homeHref: "/",
+    logo: <GrowBarengLogo />,
+    links: [
+      { href: "/baca-bareng", label: "Baca Bareng" },
+      { href: "/hours-and-miles", label: "Hours & Miles" },
+      { href: "/berani-mulai-festival", label: "Berani Mulai" },
+      { href: "/volunteer", label: "Volunteer" },
+    ],
+    mobileBtn: "text-[#353838] border-slate-200 bg-slate-50",
+    mobileBg: "bg-white border-slate-200",
+  },
+  baca: {
+    headerBg: "bg-[#F4FAFC]/95",
+    border: "border-[#BFDAE4]/70",
+    linkText: "text-[#0B2D48]/75 hover:text-[#0B2D48]",
+    linkActive: "text-[#0B2D48] bg-[#BFDAE4]/40",
+    ctaBg: "bg-[#0B2D48] hover:bg-[#163F62] text-white",
+    ctaHref: "/30-day-challenge",
+    ctaLabel: "Daftar",
+    homeHref: "/baca-bareng",
+    logo: <BacaBarengLogo />,
+    links: [
+      { href: "/", label: "← Grow Bareng" },
+      { href: "/30-day-challenge", label: "30 Day Challenge" },
+      { href: "/digital-detox", label: "Digital Detox" },
+    ],
+    mobileBtn: "text-[#0B2D48] border-[#BFDAE4] bg-white",
+    mobileBg: "bg-[#F4FAFC] border-[#BFDAE4]/70",
+  },
+  hours: {
+    headerBg: "bg-[#FFF9F0]/95",
+    border: "border-[#FBB040]/35",
+    linkText: "text-[#353838]/75 hover:text-[#E85731]",
+    linkActive: "text-[#C94422] bg-[#FBB040]/20",
+    ctaBg: "bg-[#E85731] hover:bg-[#C94422] text-white",
+    ctaHref: "/hours-and-miles#program",
+    ctaLabel: "Ikut Event",
+    homeHref: "/hours-and-miles",
+    logo: <HoursAndMilesLogo />,
+    links: [
+      { href: "/", label: "← Grow Bareng" },
+      { href: "/hours-and-miles#program", label: "Program" },
+    ],
+    mobileBtn: "text-[#353838] border-[#FBB040]/50 bg-white",
+    mobileBg: "bg-[#FFF9F0] border-[#FBB040]/35",
+  },
+  festival: {
+    headerBg: "bg-[#292C52]/95",
+    border: "border-white/10",
+    linkText: "text-white/75 hover:text-white",
+    linkActive: "text-[#FFDE59] bg-white/10",
+    ctaBg: "bg-[#FFDE59] hover:bg-[#F5D242] text-[#292C52]",
+    ctaHref: "/kolaborasi",
+    ctaLabel: "Kolaborasi",
+    homeHref: "/berani-mulai-festival",
+    logo: <BeraniMulaiLogo />,
+    links: [
+      { href: "/", label: "← Grow Bareng" },
+      { href: "/berani-mulai-festival#experience", label: "Experience" },
+      { href: "/volunteer", label: "Volunteer" },
+    ],
+    mobileBtn: "text-white border-white/20 bg-white/10",
+    mobileBg: "bg-[#292C52] border-white/10",
+  },
+};
 
 export default function Navbar() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const theme = getTheme(pathname);
+  const config = THEME_CONFIG[theme];
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#5A9A77]/15">
+    <header
+      className={`sticky top-0 z-40 backdrop-blur-md border-b transition-colors duration-200 ${config.headerBg} ${config.border}`}
+    >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-        <Link href="/" onClick={() => setMenuOpen(false)} className="shrink-0">
-          <GrowBarengLogo size="md" />
+        <Link
+          href={config.homeHref}
+          onClick={() => setMenuOpen(false)}
+          className="shrink-0 flex items-center"
+        >
+          {config.logo}
         </Link>
 
-        {/* DESKTOP NAV */}
-        <nav className="hidden md:flex items-center gap-1 lg:gap-2">
-          {NAV_LINKS.map((item) => {
+        <nav className="hidden md:flex items-center gap-1">
+          {config.links.map((item) => {
             const isActive = pathname === item.href;
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`px-3.5 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition ${
-                  isActive
-                    ? "bg-[#5A9A77]/15 text-[#2D6246]"
-                    : "text-[#353838]/80 hover:bg-[#5A9A77]/10 hover:text-[#2D6246]"
+                className={`px-3.5 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition ${
+                  isActive ? config.linkActive : config.linkText
                 }`}
               >
                 {item.label}
@@ -179,26 +228,25 @@ export default function Navbar() {
             );
           })}
           <Link
-            href="/kolaborasi"
-            className="ml-2 px-4 py-2 rounded-xl bg-[#5A9A77] hover:bg-[#498263] text-white text-sm font-extrabold whitespace-nowrap transition shadow-xs"
+            href={config.ctaHref}
+            className={`ml-3 px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition ${config.ctaBg}`}
           >
-            Kolaborasi
+            {config.ctaLabel}
           </Link>
         </nav>
 
-        {/* MOBILE MENU BUTTON */}
         <button
           type="button"
           onClick={() => setMenuOpen((prev) => !prev)}
-          aria-label="Buka menu navigasi"
-          className="md:hidden w-10 h-10 rounded-xl border border-[#5A9A77]/20 bg-[#F4F9F6] text-[#353838] flex items-center justify-center shrink-0"
+          aria-label="Menu"
+          className={`md:hidden w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 transition ${config.mobileBtn}`}
         >
           {menuOpen ? (
             <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none">
               <path
                 d="M6 6L18 18M18 6L6 18"
                 stroke="currentColor"
-                strokeWidth="2.2"
+                strokeWidth="2"
                 strokeLinecap="round"
               />
             </svg>
@@ -207,7 +255,7 @@ export default function Navbar() {
               <path
                 d="M4 7H20M4 12H20M4 17H20"
                 stroke="currentColor"
-                strokeWidth="2.2"
+                strokeWidth="2"
                 strokeLinecap="round"
               />
             </svg>
@@ -215,20 +263,19 @@ export default function Navbar() {
         </button>
       </div>
 
-      {/* MOBILE DROPDOWN */}
       {menuOpen && (
-        <div className="md:hidden border-t border-[#5A9A77]/15 bg-white px-4 py-3 space-y-1.5 shadow-lg">
-          {NAV_LINKS.map((item) => {
+        <div
+          className={`md:hidden border-t px-4 py-3 space-y-1 shadow-lg ${config.mobileBg}`}
+        >
+          {config.links.map((item) => {
             const isActive = pathname === item.href;
             return (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
-                className={`block px-4 py-3 rounded-2xl text-sm font-bold transition ${
-                  isActive
-                    ? "bg-[#5A9A77]/15 text-[#2D6246]"
-                    : "text-[#353838] hover:bg-[#F4F9F6]"
+                className={`block px-4 py-3 rounded-xl text-sm font-semibold transition ${
+                  isActive ? config.linkActive : config.linkText
                 }`}
               >
                 {item.label}
@@ -236,11 +283,11 @@ export default function Navbar() {
             );
           })}
           <Link
-            href="/kolaborasi"
+            href={config.ctaHref}
             onClick={() => setMenuOpen(false)}
-            className="block mt-2 px-4 py-3 rounded-2xl bg-[#5A9A77] text-white text-sm font-extrabold text-center transition"
+            className={`block mt-2 px-4 py-3 rounded-xl text-sm font-bold text-center transition ${config.ctaBg}`}
           >
-            Kolaborasi Brand
+            {config.ctaLabel}
           </Link>
         </div>
       )}
