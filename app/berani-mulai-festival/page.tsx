@@ -42,21 +42,23 @@ export default function BeraniMulaiFestivalPage() {
         </h1>
         <p className="text-white/75 text-base leading-relaxed max-w-xl mb-8">
           Perayaan tahunan yang mengajak anak muda berhenti menunda dan mulai mengambil langkah
-          pertama.
+          pertama. Pantau terus Instagram kami untuk jadwal rangkaian Goes to Festival.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-3">
-          <Link
-            href="/kolaborasi"
+          <a
+            href="https://instagram.com/beranimulaifest"
+            target="_blank"
+            rel="noopener noreferrer"
             className="px-6 py-3.5 rounded-2xl bg-[#FFDE59] hover:bg-[#F5D242] text-[#292C52] text-sm font-bold text-center transition"
           >
-            Kolaborasi Brand
-          </Link>
+            Pantau Instagram @beranimulaifest
+          </a>
           <Link
-            href="/volunteer"
+            href="/kolaborasi"
             className="px-6 py-3.5 rounded-2xl border border-white/25 hover:bg-white/10 text-white text-sm font-bold text-center transition"
           >
-            Gabung Volunteer
+            Kolaborasi Brand
           </Link>
         </div>
       </section>
