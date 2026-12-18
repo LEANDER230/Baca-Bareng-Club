@@ -5,57 +5,138 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 export function GrowBarengLogo({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
-  const iconSize =
-    size === "sm" ? "w-7 h-7" : size === "lg" ? "w-10 h-10" : "w-8 h-8";
-  const textSize =
-    size === "sm" ? "text-sm" : size === "lg" ? "text-xl" : "text-base";
+  const iconClass =
+    size === "sm" ? "w-7 h-7" : size === "lg" ? "w-11 h-11" : "w-8 h-8";
+  const topText =
+    size === "sm" ? "text-xs" : size === "lg" ? "text-lg" : "text-sm";
+  const bottomText =
+    size === "sm" ? "text-[9px]" : size === "lg" ? "text-xs" : "text-[10px]";
 
   return (
-    <span className="inline-flex items-center gap-2.5 shrink-0 select-none">
-      <span
-        className={`${iconSize} rounded-xl bg-[#5A9A77] text-white flex items-center justify-center shadow-xs shrink-0`}
-      >
-        <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none">
-          <path
-            d="M12 4L6 11H10L7 16H17L14 11H18L12 4Z"
-            fill="currentColor"
-          />
-          <rect x="11" y="16" width="2" height="4" rx="1" fill="currentColor" />
-        </svg>
-      </span>
-      <span className={`font-extrabold tracking-tight text-[#353838] leading-none ${textSize}`}>
-        GROW <span className="text-[#5A9A77]">BARENG</span>
+    <span className="inline-flex items-center gap-2 shrink-0 select-none">
+      <svg className={`${iconClass} shrink-0`} viewBox="0 0 36 36" fill="none">
+        <path
+          d="M18 4L8.5 13.5M18 4L27.5 13.5"
+          stroke="#5A9A77"
+          strokeWidth="3.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M18 11.5L7.5 21.5M18 11.5L28.5 21.5"
+          stroke="#5A9A77"
+          strokeWidth="3.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M18 19L9 28M18 19L27 28"
+          stroke="#5A9A77"
+          strokeWidth="3.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M18 10V32"
+          stroke="#5A9A77"
+          strokeWidth="3.4"
+          strokeLinecap="round"
+        />
+      </svg>
+      <span className="flex flex-col leading-none">
+        <span className={`font-black tracking-[0.06em] text-[#5A9A77] ${topText}`}>
+          GROW
+        </span>
+        <span className={`font-bold tracking-[0.22em] text-[#5A9A77] mt-0.5 ${bottomText}`}>
+          BARENG
+        </span>
       </span>
     </span>
   );
 }
 
-// Dipertahankan agar halaman lama (Baca Bareng Club) yang mengimpor BacaBarengLogo tidak error
 export function BacaBarengLogo({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
-  const iconSize =
-    size === "sm" ? "w-7 h-7" : size === "lg" ? "w-10 h-10" : "w-8 h-8";
-  const textSize =
-    size === "sm" ? "text-sm" : size === "lg" ? "text-xl" : "text-base";
+  const iconClass =
+    size === "sm" ? "w-7 h-7" : size === "lg" ? "w-11 h-11" : "w-9 h-9";
+  const textClass =
+    size === "sm" ? "text-[11px]" : size === "lg" ? "text-base" : "text-xs";
 
   return (
-    <span className="inline-flex items-center gap-2.5 shrink-0 select-none">
+    <span className="inline-flex items-center gap-2 shrink-0 select-none">
+      <svg className={`${iconClass} shrink-0`} viewBox="0 0 40 44" fill="none">
+        <path
+          d="M4 11L25 2.5C26.7 1.8 28.5 3.1 28.5 4.9V28.5C28.5 30 27.5 31.3 26.1 31.8L4 37.5V11Z"
+          fill="#6FD3FA"
+          fillOpacity="0.65"
+        />
+        <path
+          d="M4 12.5C4 10.6 5.6 9 7.5 9H32.5C34.4 9 36 10.6 36 12.5V31.5C36 33.4 34.4 35 32.5 35H29.5L26.5 41.5L23.5 35H7.5C5.6 35 4 33.4 4 31.5V12.5Z"
+          fill="#49C4F6"
+          fillOpacity="0.58"
+        />
+        <path
+          d="M4 12.5C4 10.6 5.6 9 7.5 9H28.5V28.5C28.5 30 27.5 31.3 26.1 31.8L4 35V12.5Z"
+          fill="#2AB7F5"
+          fillOpacity="0.45"
+        />
+      </svg>
+      <span className={`font-extrabold text-[#0B2D48] leading-[1.08] tracking-tight ${textClass}`}>
+        <span className="block">Baca</span>
+        <span className="block">Bareng</span>
+        <span className="block">Club.</span>
+      </span>
+    </span>
+  );
+}
+
+export function HoursAndMilesLogo({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
+  const badgeClass =
+    size === "sm" ? "w-7 h-7" : size === "lg" ? "w-11 h-11" : "w-9 h-9";
+  const textClass =
+    size === "sm" ? "text-[11px]" : size === "lg" ? "text-base" : "text-xs";
+
+  return (
+    <span className="inline-flex items-center gap-2 shrink-0 select-none">
       <span
-        className={`${iconSize} rounded-xl bg-[#BFDAE4] text-[#0B2D48] flex items-center justify-center shadow-xs shrink-0`}
+        className={`${badgeClass} rounded-full bg-[#FBB040] flex items-center justify-center shrink-0`}
       >
-        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none">
+        <svg className="w-[72%] h-[72%]" viewBox="0 0 36 30" fill="none">
           <path
-            d="M4 6.5C4 5.67157 4.67157 5 5.5 5H11C12.1046 5 13 5.89543 13 7V19C12.4 18.4 11.7 18 10.8 18H5.5C4.67157 18 4 17.3284 4 16.5V6.5Z"
-            fill="currentColor"
-          />
-          <path
-            d="M20 6.5C20 5.67157 19.3284 5 18.5 5H13V19C13.6 18.4 14.3 18 15.2 18H18.5C19.3284 18 20 17.3284 20 16.5V6.5Z"
-            fill="currentColor"
-            fillOpacity="0.45"
+            d="M4.5 23.5L11.5 9.5C12.3 7.9 14.5 7.9 15.3 9.4L18.2 14.8L21.5 11.4C22.7 10.2 24.7 10.5 25.5 12L31 22.5C31.7 23.8 30.7 25.4 29.2 25.4H6.2C4.7 25.4 3.8 23.8 4.5 23.5Z"
+            stroke="#FFFFFF"
+            strokeWidth="3.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
           />
         </svg>
       </span>
-      <span className={`font-extrabold tracking-tight text-[#0B2D48] leading-none ${textSize}`}>
-        Baca Bareng <span className="text-[#28A9EB]">Club.</span>
+      <span className={`font-extrabold text-[#353838] leading-[1.08] tracking-tight ${textClass}`}>
+        <span className="block">Hours</span>
+        <span className="block">And Miles</span>
+      </span>
+    </span>
+  );
+}
+
+export function BeraniMulaiLogo({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
+  const iconClass =
+    size === "sm" ? "w-6 h-8" : size === "lg" ? "w-9 h-12" : "w-7 h-9";
+  const textClass =
+    size === "sm" ? "text-[11px]" : size === "lg" ? "text-base" : "text-xs";
+
+  return (
+    <span className="inline-flex items-center gap-2 shrink-0 select-none">
+      <svg className={`${iconClass} shrink-0`} viewBox="0 0 30 40" fill="none">
+        <ellipse cx="15" cy="20" rx="12.5" ry="17" stroke="#E85731" strokeWidth="1.2" strokeOpacity="0.45" />
+        <ellipse cx="15" cy="20" rx="10" ry="14" stroke="#E85731" strokeWidth="1.3" strokeDasharray="18 3" />
+        <ellipse cx="15" cy="20" rx="7.5" ry="10.8" stroke="#E85731" strokeWidth="1.4" strokeDasharray="14 2.5" />
+        <ellipse cx="15" cy="20" rx="5" ry="7.6" stroke="#E85731" strokeWidth="1.4" strokeDasharray="10 2" />
+        <ellipse cx="15" cy="20" rx="2.5" ry="4.2" stroke="#E85731" strokeWidth="1.4" />
+      </svg>
+      <span className={`font-extrabold text-[#E85731] leading-[1.06] tracking-tight ${textClass}`}>
+        <span className="block">Berani</span>
+        <span className="block">Mulai</span>
+        <span className="block">Festival</span>
       </span>
     </span>
   );
@@ -73,7 +154,7 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-[#5A9A77]/15">
+    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#5A9A77]/15">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
         <Link href="/" onClick={() => setMenuOpen(false)} className="shrink-0">
           <GrowBarengLogo size="md" />
