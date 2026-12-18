@@ -1,146 +1,286 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 
-const MENTOR_WA_NUMBER = "6285694057352";
-
-const FIVE_STAGES = [
-  { step: "01", title: "Self Awareness", desc: "Mengenali diri dan arah hidup yang ingin dituju." },
-  { step: "02", title: "Self Knowledge", desc: "Membekali diri dengan ilmu dan wawasan yang relevan." },
-  { step: "03", title: "Turn Skill to Income", desc: "Mengubah keterampilan menjadi nilai nyata dan bekal masa depan." },
-  { step: "04", title: "Healthy Lifestyle", desc: "Menjaga pertumbuhan berkelanjutan lewat fisik dan mental yang sehat." },
-  { step: "05", title: "Creating Personal Project", desc: "Melangkah lebih jauh dengan menciptakan karya dan dampak nyata." },
+const QUIZ_OPTIONS = [
+  {
+    id: "reading-online",
+    label: "Bangun kebiasaan baca rutin dari rumah",
+    resultTitle: "30 Day Morning Reading Challenge",
+    resultBrand: "Baca Bareng Club",
+    resultDesc:
+      "Cocok untuk kamu yang ingin konsisten membaca dan journaling bareng setiap jam 05.00 WIB secara online.",
+    href: "/30-day-challenge",
+    cta: "Lihat 30 Day Challenge",
+    accent: "border-[#BFDAE4] bg-[#F4FAFC] text-[#0B2D48]",
+    btn: "bg-[#0B2D48] text-white hover:bg-[#163F62]",
+  },
+  {
+    id: "reading-offline",
+    label: "Lepas HP sejenak & baca buku di taman",
+    resultTitle: "Digital Detox: Silent Reading",
+    resultBrand: "Baca Bareng Club",
+    resultDesc:
+      "Sesi membaca buku fisik di Taman Suropati, lengkap dengan refleksi dan kenalan baru.",
+    href: "/digital-detox",
+    cta: "Lihat Digital Detox",
+    accent: "border-[#BFDAE4] bg-[#F4FAFC] text-[#0B2D48]",
+    btn: "bg-[#0B2D48] text-white hover:bg-[#163F62]",
+  },
+  {
+    id: "sport",
+    label: "Olahraga santai, trip alam & networking",
+    resultTitle: "Hours & Miles",
+    resultBrand: "Sport & Networking",
+    resultDesc:
+      "10% Sport, 10% Networking, 80% Have Fun. Lari santai mingguan dan trip alam bulanan.",
+    href: "/hours-and-miles",
+    cta: "Buka Hours & Miles",
+    accent: "border-[#FBB040]/60 bg-[#FFF9F0] text-[#353838]",
+    btn: "bg-[#E85731] text-white hover:bg-[#C94422]",
+  },
+  {
+    id: "festival",
+    label: "Datang ke festival tahunan & pengalaman baru",
+    resultTitle: "Berani Mulai Festival",
+    resultBrand: "Annual Festival",
+    resultDesc:
+      "Perayaan tahunan yang menghadirkan booth interaktif, Tembok Keberanian, dan ruang memulai langkah pertama.",
+    href: "/berani-mulai-festival",
+    cta: "Buka Berani Mulai Festival",
+    accent: "border-[#292C52]/20 bg-[#292C52] text-white",
+    btn: "bg-[#FFDE59] text-[#292C52] hover:bg-[#F5D242]",
+  },
 ];
 
-const INTERNAL_UNITS = [
-  {
-    name: "Growth Talk / From The Top Talks",
-    tag: "50+ Sesi Webinar",
-    desc: "Webinar online dua mingguan bersama praktisi, founders, dan business leaders sekaligus ruang networking sesuai minat.",
-  },
-  {
-    name: "Grow Connect",
-    tag: "Offline Meetup",
-    desc: "Pertemuan tatap muka dua mingguan bagi individu dengan growth mindset untuk bertukar ide dan memperluas relasi.",
-  },
-  {
-    name: "KAMAR",
-    tag: "Kerjasama Bareng HR",
-    desc: "Kolaborasi bersama praktisi HR untuk mendukung insight internal tim serta pelaksanaan webinar dan event bersama.",
-  },
-  {
-    name: "PAGAR",
-    tag: "Partnership Grow Bareng",
-    desc: "Unit kemitraan dengan komunitas, perusahaan, dan gerakan lain untuk saling mendukung dan mendorong dampak positif.",
-  },
-];
-
-export default function VolunteerPage() {
-  const waVolunteerUrl = `https://wa.me/${MENTOR_WA_NUMBER}?text=${encodeURIComponent(
-    "Halo tim Grow Bareng, saya tertarik bergabung sebagai volunteer. Boleh info peran yang sedang dibuka?"
-  )}`;
+export default function HomePage() {
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const selected = QUIZ_OPTIONS.find((item) => item.id === selectedId) ?? null;
 
   return (
     <div className="bg-white text-[#353838] pb-20 overflow-x-hidden">
-      <section className="bg-[#353838] text-white pt-8 pb-12 sm:pt-14 sm:pb-16">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 text-sm font-bold text-[#8FE0B1] hover:text-white mb-6 transition"
-          >
-            <svg className="w-4 h-4" viewBox="0 0 20 20" fill="none">
-              <path
-                d="M12.5 15L7.5 10L12.5 5"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-            <span>Kembali ke Beranda</span>
-          </Link>
+      {/* 1. HERO CLEAN GROW BARENG */}
+      <section className="max-w-5xl mx-auto px-4 sm:px-6 pt-14 pb-16 sm:pt-24 sm:pb-24 text-center">
+        <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-[#5A9A77] mb-5">
+          Grow Bareng
+        </p>
 
-          <span className="inline-block bg-[#5A9A77] text-white text-[11px] font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full mb-4">
-            Jalur Volunteer &amp; Tim Internal
-          </span>
+        <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.1] text-[#232626] max-w-3xl mx-auto mb-6">
+          Berani mulai, tumbuh bareng.
+        </h1>
 
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight max-w-2xl mb-4">
-            Tumbuh dari Dalam Bersama Tim Grow Bareng
-          </h1>
-          <p className="text-white/80 text-sm sm:text-base leading-relaxed max-w-2xl mb-6">
-            Halaman ini khusus untuk kamu yang ingin mengenal struktur ekosistem internal kami dan
-            berkontribusi langsung bersama <strong>100+ alumni tim &amp; volunteer</strong> Grow Bareng.
-          </p>
+        <p className="text-slate-600 text-base sm:text-lg leading-relaxed max-w-xl mx-auto mb-9">
+          Ekosistem komunitas pengembangan diri anak muda—dari literasi, olahraga santai, hingga
+          festival keberanian.
+        </p>
 
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
           <a
-            href={waVolunteerUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center bg-[#5A9A77] hover:bg-[#498263] text-white font-extrabold text-sm px-6 py-3.5 rounded-2xl transition"
+            href="#ekosistem"
+            className="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-[#5A9A77] hover:bg-[#498263] text-white font-bold text-sm transition"
           >
-            Daftar / Tanya Volunteer
+            Jelajahi Komunitas
+          </a>
+          <a
+            href="#pilih-mana"
+            className="w-full sm:w-auto px-7 py-3.5 rounded-2xl border border-slate-200 hover:border-[#5A9A77] text-[#353838] font-bold text-sm transition"
+          >
+            Bingung Pilih yang Mana?
           </a>
         </div>
-      </section>
 
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-10">
-        <div className="mb-7">
-          <span className="text-xs font-extrabold uppercase tracking-wider text-[#5A9A77]">
-            Roadmap Pengembangan Diri
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold mt-1">
-            5 Tahap Perjalanan Grow Bareng
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
-          {FIVE_STAGES.map((stage) => (
-            <div
-              key={stage.step}
-              className="bg-[#F4F9F6] border border-[#5A9A77]/20 rounded-2xl p-5"
-            >
-              <span className="inline-block bg-[#5A9A77] text-white text-xs font-extrabold px-2.5 py-0.5 rounded-full mb-3">
-                {stage.step}
-              </span>
-              <h3 className="text-sm font-extrabold text-[#353838] mb-1.5">
-                {stage.title}
-              </h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                {stage.desc}
-              </p>
-            </div>
-          ))}
+        {/* ANGKA RINGKAS */}
+        <div className="grid grid-cols-3 gap-6 max-w-md mx-auto mt-14 pt-8 border-t border-slate-100">
+          <div>
+            <p className="text-2xl sm:text-3xl font-extrabold text-[#232626]">15K+</p>
+            <p className="text-xs text-slate-500 mt-1">Followers</p>
+          </div>
+          <div>
+            <p className="text-2xl sm:text-3xl font-extrabold text-[#5A9A77]">4,8/5</p>
+            <p className="text-xs text-slate-500 mt-1">Kepuasan</p>
+          </div>
+          <div>
+            <p className="text-2xl sm:text-3xl font-extrabold text-[#232626]">100+</p>
+            <p className="text-xs text-slate-500 mt-1">Alumni Tim</p>
+          </div>
         </div>
       </section>
 
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 pt-4">
-        <div className="mb-7">
-          <span className="text-xs font-extrabold uppercase tracking-wider text-[#00657F]">
-            Ekosistem Internal
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold mt-1">
-            Program yang Dikelola Bersama Volunteer
+      {/* 2. TIGA KOMUNITAS / IP UTAMA */}
+      <section id="ekosistem" className="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+        <div className="mb-8 sm:mb-10">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#232626] tracking-tight">
+            Tiga Ruang Tumbuh Kami
           </h2>
+          <p className="text-slate-500 text-sm sm:text-base mt-2">
+            Klik salah satu untuk masuk ke halaman dan identitas brand-nya masing-masing.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-          {INTERNAL_UNITS.map((unit) => (
-            <div
-              key={unit.name}
-              className="bg-white border border-slate-200 rounded-3xl p-6 hover:border-[#5A9A77] transition"
-            >
-              <span className="inline-block bg-[#00657F]/10 text-[#00657F] text-[11px] font-extrabold px-3 py-1 rounded-full mb-3">
-                {unit.tag}
-              </span>
-              <h3 className="text-lg font-extrabold text-[#353838] mb-1.5">
-                {unit.name}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {/* BACA BARENG */}
+          <Link
+            href="/baca-bareng"
+            className="group rounded-3xl border border-slate-200 hover:border-[#28A9EB] bg-white p-7 flex flex-col justify-between transition"
+          >
+            <div>
+              <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#28A9EB] mb-5" />
+              <h3 className="text-xl font-extrabold text-[#232626] mb-2">
+                Baca Bareng Club
               </h3>
               <p className="text-sm text-slate-600 leading-relaxed">
-                {unit.desc}
+                Kebiasaan membaca pagi secara online dan sesi silent reading offline tanpa gadget.
               </p>
             </div>
+            <span className="mt-7 inline-block text-sm font-bold text-[#0B2D48] group-hover:translate-x-1 transition-transform">
+              Buka Baca Bareng Club →
+            </span>
+          </Link>
+
+          {/* HOURS & MILES */}
+          <Link
+            href="/hours-and-miles"
+            className="group rounded-3xl border border-slate-200 hover:border-[#E85731] bg-white p-7 flex flex-col justify-between transition"
+          >
+            <div>
+              <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#FBB040] mb-5" />
+              <h3 className="text-xl font-extrabold text-[#232626] mb-2">
+                Hours &amp; Miles
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Lari santai, trip alam bulanan, dan networking tanpa tekanan.
+              </p>
+            </div>
+            <span className="mt-7 inline-block text-sm font-bold text-[#E85731] group-hover:translate-x-1 transition-transform">
+              Buka Hours &amp; Miles →
+            </span>
+          </Link>
+
+          {/* BERANI MULAI FESTIVAL */}
+          <Link
+            href="/berani-mulai-festival"
+            className="group rounded-3xl border border-slate-200 hover:border-[#292C52] bg-white p-7 flex flex-col justify-between transition"
+          >
+            <div>
+              <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#292C52] mb-5" />
+              <h3 className="text-xl font-extrabold text-[#232626] mb-2">
+                Berani Mulai Festival
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Perayaan tahunan dengan pengalaman interaktif untuk menjembatani niat dan aksi.
+              </p>
+            </div>
+            <span className="mt-7 inline-block text-sm font-bold text-[#292C52] group-hover:translate-x-1 transition-transform">
+              Buka Berani Mulai Fest →
+            </span>
+          </Link>
+        </div>
+      </section>
+
+      {/* 3. KUIS SINGKAT: BINGUNG PILIH YANG MANA? */}
+      <section id="pilih-mana" className="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
+        <div className="bg-[#F6FAF7] border border-[#5A9A77]/20 rounded-3xl p-6 sm:p-10">
+          <div className="max-w-xl mb-6">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#5A9A77] mb-2">
+              Rekomendasi Cepat
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#232626]">
+              Bingung cocok masuk yang mana?
+            </h2>
+            <p className="text-sm text-slate-600 mt-1.5">
+              Pilih yang paling sesuai dengan kebutuhanmu saat ini.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {QUIZ_OPTIONS.map((option) => {
+              const active = selectedId === option.id;
+              return (
+                <button
+                  key={option.id}
+                  type="button"
+                  onClick={() => setSelectedId(option.id)}
+                  className={`text-left px-5 py-4 rounded-2xl border text-sm font-semibold transition ${
+                    active
+                      ? "bg-[#5A9A77] border-[#5A9A77] text-white"
+                      : "bg-white border-slate-200 text-[#353838] hover:border-[#5A9A77]"
+                  }`}
+                >
+                  {option.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {selected && (
+            <div
+              className={`mt-6 rounded-2xl border p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition ${selected.accent}`}
+            >
+              <div className="max-w-lg">
+                <p className="text-xs font-bold opacity-75 mb-1">
+                  Rekomendasi: {selected.resultBrand}
+                </p>
+                <h3 className="text-lg font-extrabold mb-1">
+                  {selected.resultTitle}
+                </h3>
+                <p className="text-sm opacity-85 leading-relaxed">
+                  {selected.resultDesc}
+                </p>
+              </div>
+              <Link
+                href={selected.href}
+                className={`shrink-0 px-5 py-3 rounded-xl text-sm font-bold text-center transition ${selected.btn}`}
+              >
+                {selected.cta}
+              </Link>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* 4. KOLABORATOR */}
+      <section className="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14 text-center">
+        <p className="text-xs font-bold uppercase tracking-[0.16em] text-slate-400 mb-6">
+          Pernah Berkolaborasi Dengan
+        </p>
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-y-4 gap-x-6 items-center text-sm font-bold text-slate-400">
+          {[
+            "Gramedia Digital",
+            "English Academy",
+            "MySkill",
+            "Lemonilo",
+            "Ruangguru",
+            "Finetiks",
+            "Cressida",
+            "Somethinc",
+            "Campina",
+            "Glico",
+          ].map((brand) => (
+            <span key={brand} className="py-1">
+              {brand}
+            </span>
           ))}
+        </div>
+      </section>
+
+      {/* 5. PINTU VOLUNTEER */}
+      <section className="max-w-5xl mx-auto px-4 sm:px-6 pt-6">
+        <div className="border-t border-slate-200 pt-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+          <div>
+            <h2 className="text-lg font-extrabold text-[#232626]">
+              Ingin ikut berkontribusi di balik layar?
+            </h2>
+            <p className="text-sm text-slate-500 mt-1">
+              Kenali ekosistem internal dan cara bergabung sebagai volunteer Grow Bareng.
+            </p>
+          </div>
+          <Link
+            href="/volunteer"
+            className="shrink-0 px-5 py-3 rounded-2xl border border-[#353838] hover:bg-[#353838] hover:text-white text-[#353838] text-sm font-bold transition"
+          >
+            Lihat Halaman Volunteer
+          </Link>
         </div>
       </section>
     </div>
